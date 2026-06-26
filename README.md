@@ -2,6 +2,10 @@
 
 一个静态 HTML 速查表，用来快速查询 Codex 和 Claude / Claude Code 的斜杠命令、键盘快捷键和常用入口。
 
+在线访问：
+
+https://shangtianqiang.github.io/codex-claude-shortcuts/
+
 ## 功能
 
 - Codex / Claude 产品切换
