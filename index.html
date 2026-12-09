@@ -4,181 +4,251 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Codex / Claude 快捷指令速查表</title>
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("theme"); } catch (e) {}
+      var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+    })();
+  </script>
   <style>
     :root {
+      color-scheme: light;
+      --page: #e9eef5;
+      --sheet: #ffffff;
+      --sheet-border: #cfd8e5;
       --ink: #141c2f;
-      --muted: #647086;
-      --line: #d5dde9;
-      --paper: #f3f6fb;
-      --blue: #3559e0;
-      --violet: #8a2be2;
-      --red: #dc2f3d;
-      --green: #07895f;
-      --teal: #008b9c;
-      --orange: #dc7317;
+      --muted: #5d687c;
+      --line: #dde3ec;
+      --row-line: rgba(99, 114, 134, .16);
+      --block-bg: #f7f9fc;
+      --hover: rgba(53, 89, 224, .06);
+      --control: #f6f8fb;
+      --control-border: #c3ccda;
+      --code-bg: #ffffff;
+      --code-border: rgba(71, 85, 105, .22);
+      --detail-bg: #ffffff;
       --navy: #151e31;
-      --yellow-bg: #fff4cc;
-      --yellow-text: #875500;
+      --on-navy: #ffffff;
+      --blue: #3559e0;
+      --violet: #7c3aed;
+      --red: #d62f3d;
+      --green: #07895f;
+      --teal: #00839a;
+      --orange: #d9661f;
+      --gray: #495466;
+      --pink: #c2347a;
+      --link: #2f55d4;
+      --new-bg: #fff1c2;
+      --new-text: #7a4b00;
+      --new-border: #ecc35c;
+      --chg-bg: #e5efff;
+      --chg-text: #23449f;
+      --chg-border: #a6bdf2;
+      --lim-bg: #ffe4e8;
+      --lim-text: #9b1430;
+      --lim-border: #f2aab7;
+      --shadow: 0 18px 48px rgba(16, 24, 40, .14);
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #0a0e16;
+      --sheet: #111723;
+      --sheet-border: #232c3d;
+      --ink: #e5e9f1;
+      --muted: #96a0b2;
+      --line: #263043;
+      --row-line: rgba(148, 163, 184, .13);
+      --block-bg: #151c2b;
+      --hover: rgba(120, 150, 255, .08);
+      --control: #182031;
+      --control-border: #2f3a50;
+      --code-bg: #0d1320;
+      --code-border: rgba(148, 163, 184, .25);
+      --detail-bg: #0f1521;
+      --navy: #e5e9f1;
+      --on-navy: #111723;
+      --blue: #4c6ef0;
+      --violet: #8b5cf6;
+      --red: #e0485a;
+      --green: #10a172;
+      --teal: #0d9bb3;
+      --orange: #e0782f;
+      --gray: #5a667b;
+      --pink: #d14b8f;
+      --link: #8fb2ff;
+      --new-bg: #3d2f0a;
+      --new-text: #ffd36b;
+      --new-border: #6b5414;
+      --chg-bg: #172449;
+      --chg-text: #a9c0ff;
+      --chg-border: #2d4384;
+      --lim-bg: #3e1621;
+      --lim-text: #ffa7b6;
+      --lim-border: #6d2636;
+      --shadow: 0 18px 48px rgba(0, 0, 0, .45);
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      background: #e7edf5;
+      background: var(--page);
       color: var(--ink);
       font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
       letter-spacing: 0;
     }
 
-    button, input { font: inherit; }
+    button, input { font: inherit; color: inherit; }
+    button:focus-visible, input:focus-visible, .cmd-row:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 1px;
+    }
 
     .sheet {
-      width: min(1540px, calc(100vw - 24px));
+      width: min(1600px, calc(100vw - 24px));
       min-height: calc(100vh - 24px);
       margin: 12px auto;
-      background: white;
-      border: 1px solid #cbd4e2;
-      box-shadow: 0 18px 48px rgba(16, 24, 40, .15);
-      padding: 16px;
+      background: var(--sheet);
+      border: 1px solid var(--sheet-border);
+      box-shadow: var(--shadow);
+      padding: 18px;
     }
 
     .topbar {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 14px;
-      align-items: start;
-      padding-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
       border-bottom: 3px solid var(--navy);
     }
 
     h1 {
       margin: 0 0 7px;
       font-size: 28px;
-      line-height: 1.05;
+      line-height: 1.1;
       font-weight: 900;
     }
 
     .subtitle {
       color: var(--muted);
-      font-size: 12px;
-      line-height: 1.45;
-      max-width: 820px;
+      font-size: 13px;
+      line-height: 1.5;
+      max-width: 860px;
     }
 
-    .product-tabs, .type-tabs {
-      display: flex;
-      gap: 7px;
-      justify-content: flex-end;
-      flex-wrap: wrap;
+    .seg {
+      display: inline-flex;
+      border: 1px solid var(--control-border);
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--control);
     }
 
-    .product-tabs { margin-bottom: 8px; }
-
-    .tab, .type-tab, .small-btn {
-      border: 1px solid #b8c3d5;
-      background: #f8fafc;
-      color: #344054;
-      border-radius: 4px;
+    .seg button {
+      border: 0;
+      border-right: 1px solid var(--control-border);
+      background: transparent;
       cursor: pointer;
-      font-weight: 900;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 7px 12px;
+      color: var(--muted);
     }
 
-    .tab {
-      font-size: 14px;
-      padding: 8px 18px;
-    }
-
-    .type-tab, .small-btn {
-      font-size: 11px;
-      padding: 6px 9px;
-    }
-
-    .tab.active[data-product="codex"] {
-      color: white;
-      background: var(--blue);
-      border-color: var(--blue);
-    }
-
-    .tab.active[data-product="claude"] {
-      color: white;
-      background: var(--orange);
-      border-color: var(--orange);
-    }
-
-    .type-tab.active {
-      background: var(--navy);
-      color: white;
-      border-color: var(--navy);
-    }
+    .seg button:last-child { border-right: 0; }
+    .seg button.active { background: var(--navy); color: var(--on-navy); }
+    .seg.product button { font-size: 15px; padding: 8px 20px; }
+    .seg.product button.active[data-product="codex"] { background: var(--blue); color: #fff; }
+    .seg.product button.active[data-product="claude"] { background: var(--orange); color: #fff; }
 
     .tools {
-      margin: 10px 0 8px;
-      display: grid;
-      grid-template-columns: minmax(240px, 420px) 1fr auto;
+      margin: 12px 0 10px;
+      display: flex;
       gap: 8px;
+      flex-wrap: wrap;
       align-items: center;
     }
 
+    .search-wrap { position: relative; flex: 1 1 280px; max-width: 460px; }
+
     .search {
+      width: 100%;
       height: 36px;
-      border: 1px solid #b8c3d5;
-      border-radius: 4px;
-      padding: 0 11px;
-      font-size: 13px;
+      border: 1px solid var(--control-border);
+      border-radius: 6px;
+      padding: 0 64px 0 12px;
+      font-size: 14px;
       outline: none;
-      background: #fbfdff;
+      background: var(--control);
+    }
+
+    .search-key {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .toggle {
+      border: 1px solid var(--control-border);
+      background: var(--control);
+      border-radius: 6px;
+      padding: 7px 11px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .toggle[aria-pressed="true"] {
+      background: var(--new-bg);
+      color: var(--new-text);
+      border-color: var(--new-border);
     }
 
     .count {
+      margin-left: auto;
       color: var(--muted);
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 800;
     }
 
     .hint {
-      margin: 8px 0 10px;
+      margin: 0 0 12px;
       display: flex;
-      gap: 7px;
+      gap: 8px;
       flex-wrap: wrap;
       align-items: center;
       color: var(--muted);
-      font-size: 11px;
-    }
-
-    .legend {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      border: 1px solid #ccd5e2;
-      background: #f8fafc;
-      border-radius: 3px;
-      padding: 3px 6px;
-      color: #344054;
-      font-weight: 700;
+      font-size: 12px;
     }
 
     .grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-      align-items: start;
+      columns: 4 320px;
+      column-gap: 12px;
     }
 
     .block {
+      break-inside: avoid;
+      margin-bottom: 12px;
       border: 1px solid var(--line);
-      border-radius: 3px;
+      border-radius: 4px;
       overflow: hidden;
-      background: #f8fbff;
-      min-width: 0;
+      background: var(--block-bg);
     }
 
     .block h2 {
       margin: 0;
-      color: white;
-      font-size: 14px;
-      line-height: 1;
-      padding: 8px 10px;
+      color: #fff;
+      font-size: 15px;
+      line-height: 1.2;
+      padding: 9px 11px;
       font-weight: 900;
       display: flex;
       justify-content: space-between;
@@ -186,11 +256,7 @@
       align-items: center;
     }
 
-    .block h2 span {
-      font-size: 10px;
-      font-weight: 800;
-      opacity: .88;
-    }
+    .block h2 span { font-size: 12px; font-weight: 800; opacity: .9; }
 
     .block[data-color="blue"] h2 { background: var(--blue); }
     .block[data-color="violet"] h2 { background: var(--violet); }
@@ -198,123 +264,129 @@
     .block[data-color="green"] h2 { background: var(--green); }
     .block[data-color="teal"] h2 { background: var(--teal); }
     .block[data-color="orange"] h2 { background: var(--orange); }
-    .block[data-color="gray"] h2 { background: #495466; }
+    .block[data-color="gray"] h2 { background: var(--gray); }
+    .block[data-color="pink"] h2 { background: var(--pink); }
 
-    .rows {
-      padding: 7px 8px 8px;
-      font-size: 11px;
-      line-height: 1.35;
-    }
+    .rows { padding: 4px 6px 6px; font-size: 13px; line-height: 1.4; }
 
     .cmd-row {
       display: grid;
-      grid-template-columns: minmax(104px, 128px) minmax(0, 1fr);
-      gap: 7px;
-      padding: 4px 3px;
-      border-bottom: 1px solid rgba(99, 114, 134, .18);
+      grid-template-columns: minmax(118px, 42%) minmax(0, 1fr) auto;
+      gap: 8px;
+      align-items: start;
+      padding: 6px 5px;
+      border-bottom: 1px solid var(--row-line);
+      border-radius: 3px;
       cursor: pointer;
     }
 
-    .cmd-row > div {
-      min-width: 0;
-    }
+    .cmd-row:hover { background: var(--hover); }
+    .cmd-row > div { min-width: 0; }
+    .rows > .cmd-row:nth-last-child(2) { border-bottom: 0; }
 
-    .cmd-row:last-child { border-bottom: 0; }
-
-    code {
+    code, kbd {
       font-family: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
-      font-size: 10.5px;
-      font-weight: 900;
-      color: #101828;
-      background: rgba(255,255,255,.9);
-      border: 1px solid rgba(71, 85, 105, .2);
-      border-radius: 3px;
-      padding: 1px 4px;
-      max-width: 100%;
-      white-space: normal;
-      overflow-wrap: anywhere;
-      line-height: 1.25;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+      background: var(--code-bg);
+      border: 1px solid var(--code-border);
+      border-radius: 4px;
+      padding: 1px 5px;
+      line-height: 1.5;
     }
 
-    .cmd-title { font-weight: 900; }
+    code { overflow-wrap: anywhere; }
+    kbd { border-bottom-width: 2px; white-space: nowrap; display: inline-block; }
+    .keys { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; }
+    .keys .sep { color: var(--muted); font-size: 11px; }
+    .keys .or { color: var(--muted); font-size: 11px; padding: 0 2px; }
 
-    .meta {
-      margin-top: 3px;
-      display: flex;
-      gap: 4px;
-      flex-wrap: wrap;
-    }
+    .cmd-title { font-weight: 800; }
+
+    .meta { margin-top: 3px; display: flex; gap: 4px; flex-wrap: wrap; }
 
     .badge {
       display: inline-block;
       border-radius: 3px;
-      padding: 1px 4px;
-      font-size: 9px;
-      font-weight: 900;
-      line-height: 1.35;
-      background: #e7edf6;
-      color: #334155;
-      border: 1px solid #ccd5e2;
+      padding: 0 5px;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.5;
+      border: 1px solid;
     }
 
-    .badge.mac {
-      background: var(--yellow-bg);
-      color: var(--yellow-text);
-      border-color: #efc469;
-    }
+    .badge.new { background: var(--new-bg); color: var(--new-text); border-color: var(--new-border); }
+    .badge.changed { background: var(--chg-bg); color: var(--chg-text); border-color: var(--chg-border); }
+    .badge.only { background: var(--lim-bg); color: var(--lim-text); border-color: var(--lim-border); }
 
-    .badge.win {
-      background: #e7f0ff;
-      color: #2444aa;
-      border-color: #9db2f0;
-    }
-
-    .badge.only {
-      background: #ffe2e7;
-      color: #a1132c;
-      border-color: #f5a7b4;
-    }
-
-    .badge.type {
-      background: #eef8f1;
-      color: #08764d;
-      border-color: #9ad8b6;
-    }
-
-    .empty {
-      grid-column: 1 / -1;
-      padding: 30px;
-      border: 1px dashed #b8c3d5;
+    .copy {
+      border: 1px solid transparent;
+      background: transparent;
       color: var(--muted);
-      text-align: center;
-      font-size: 14px;
-      background: #f8fafc;
+      border-radius: 4px;
+      font-size: 12px;
+      padding: 1px 6px;
+      cursor: pointer;
+      opacity: 0;
     }
 
-    .foot {
-      margin-top: 10px;
-      background: var(--navy);
-      color: #d7dde8;
-      padding: 9px 11px;
-      border-radius: 3px;
-      font-size: 10px;
+    .cmd-row:hover .copy, .cmd-row:focus-within .copy, .cmd-row.open .copy { opacity: 1; border-color: var(--control-border); }
+    .copy.done { color: var(--green); opacity: 1; }
+
+    .detail {
+      display: none;
+      margin: 0 0 6px;
+      padding: 8px 10px;
+      background: var(--detail-bg);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      font-size: 12.5px;
       line-height: 1.55;
     }
 
-    .foot a { color: #a9dbff; }
-    .foot strong { color: white; }
+    .cmd-row.open + .detail { display: block; }
+    .detail p { margin: 0 0 4px; }
+    .detail ul { margin: 2px 0 4px; padding-left: 18px; color: var(--muted); }
+    .detail .dim { color: var(--muted); }
+    .detail a { color: var(--link); }
 
-    @media (max-width: 1180px) {
-      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .empty {
+      padding: 30px;
+      border: 1px dashed var(--control-border);
+      color: var(--muted);
+      text-align: center;
+      font-size: 14px;
+      background: var(--block-bg);
     }
 
+    .foot {
+      margin-top: 6px;
+      background: var(--block-bg);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      padding: 10px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .foot a { color: var(--link); }
+    .foot strong { color: var(--ink); }
+
     @media (max-width: 760px) {
-      .sheet { width: calc(100vw - 14px); margin: 7px; padding: 10px; }
-      .topbar, .tools { grid-template-columns: 1fr; }
-      .product-tabs, .type-tabs { justify-content: flex-start; }
-      .search { width: 100%; }
-      .grid { grid-template-columns: 1fr; }
-      .cmd-row { grid-template-columns: 104px 1fr; }
+      .sheet { width: calc(100vw - 14px); margin: 7px; padding: 12px; }
+      h1 { font-size: 22px; }
+      .search-wrap { max-width: none; flex-basis: 100%; }
+      .count { margin-left: 0; }
+      .copy { opacity: 1; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .sheet { box-shadow: none; border: 0; width: 100%; margin: 0; padding: 0; }
+      .tools, .hint, .copy, .topbar .controls { display: none; }
+      .block { break-inside: avoid; }
     }
   </style>
 </head>
@@ -323,33 +395,40 @@
     <header class="topbar">
       <div>
         <h1>Codex / Claude 快捷指令速查表</h1>
-        <div class="subtitle">产品切换 + 搜索过滤。默认以 Windows 为主；macOS 不同的地方用黄色标签补充。数据按官方文档整理，来源统一放在文末。</div>
+        <div class="subtitle">斜杠命令、键盘快捷键和深层链接，按官方文档整理。点击任意一行查看说明、注意事项和来源；快捷键按所选平台显示。</div>
       </div>
-      <div>
-        <nav class="product-tabs" aria-label="产品切换">
-          <button class="tab active" data-product="codex" type="button">Codex</button>
-          <button class="tab" data-product="claude" type="button">Claude</button>
-        </nav>
-        <nav class="type-tabs" aria-label="类型筛选">
-          <button class="type-tab active" data-type="all" type="button">全部</button>
-          <button class="type-tab" data-type="slash" type="button">斜杠命令</button>
-          <button class="type-tab" data-type="keyboard" type="button">键盘快捷键</button>
-          <button class="type-tab" data-type="link" type="button">链接/入口</button>
-        </nav>
-      </div>
+      <nav class="seg product controls" aria-label="产品切换">
+        <button class="active" data-product="codex" type="button">Codex</button>
+        <button data-product="claude" type="button">Claude</button>
+      </nav>
     </header>
 
     <section class="tools">
-      <input class="search" id="search" placeholder="搜索：new / review / 权限 / model / Cmd / 线程">
-      <div class="count" id="count"></div>
-      <button class="small-btn" id="reset" type="button">清空搜索</button>
+      <div class="search-wrap">
+        <input class="search" id="search" type="search" placeholder="搜索：review / 权限 / model / Ctrl / 线程" aria-label="搜索命令">
+        <span class="search-key"><kbd>/</kbd></span>
+      </div>
+      <nav class="seg" id="types" aria-label="类型筛选">
+        <button class="active" data-type="all" type="button">全部</button>
+        <button data-type="slash" type="button">斜杠命令</button>
+        <button data-type="keyboard" type="button">快捷键</button>
+        <button data-type="link" type="button">链接</button>
+      </nav>
+      <nav class="seg" id="os" aria-label="平台">
+        <button data-os="win" type="button">Windows</button>
+        <button data-os="mac" type="button">macOS</button>
+      </nav>
+      <button class="toggle" id="only-new" type="button" aria-pressed="false">只看本次更新</button>
+      <button class="toggle" id="theme" type="button" aria-label="切换深浅色">深色</button>
+      <span class="count" id="count"></span>
     </section>
 
     <div class="hint">
-      <span class="legend"><span class="badge win">Win 主显示</span> Windows 写在主列</span>
-      <span class="legend"><span class="badge mac">Mac 不同</span> 只标注差异</span>
-      <span class="legend"><span class="badge only">限定</span> 版本、平台或入口限制</span>
-      <span>提示：搜索支持中文、英文、快捷键和别名；有疑问可直接查看文末官方来源。</span>
+      <span class="badge new">新增</span>
+      <span class="badge changed">变更</span>
+      <span>相对上一版（2026-06-26）；</span>
+      <span class="badge only">限定</span>
+      <span>版本、平台或账号限制。快捷键 <kbd>/</kbd> 聚焦搜索，<kbd>Esc</kbd> 清空。</span>
     </div>
 
     <section class="grid" id="grid"></section>
@@ -359,114 +438,172 @@
       <a href="https://github.com/shangtianqiang/codex-claude-shortcuts" target="_blank">GitHub - shangtianqiang/codex-claude-shortcuts</a>
       <br>
       <strong>来源：</strong>
-      <a href="https://developers.openai.com/codex/cli/slash-commands" target="_blank">Codex CLI slash commands</a>；
-      <a href="https://developers.openai.com/codex/app/commands" target="_blank">Codex App commands & shortcuts</a>；
-      <a href="https://code.claude.com/docs/en/commands" target="_blank">Claude Code commands</a>；
-      <a href="https://code.claude.com/docs/en/interactive-mode" target="_blank">Claude Code interactive shortcuts</a>；
-      <a href="https://code.claude.com/docs/en/desktop" target="_blank">Claude Desktop Code tab shortcuts</a>。
-      <br>整理日期：2026-06-26。部分命令会随版本、订阅、平台、远程/本地环境变化而隐藏。
+      <a href="https://learn.chatgpt.com/docs/developer-commands?surface=cli" target="_blank" rel="noopener">Codex CLI commands &amp; shortcuts</a>；
+      <a href="https://learn.chatgpt.com/docs/reference/commands" target="_blank" rel="noopener">Codex App commands &amp; shortcuts</a>；
+      <a href="https://code.claude.com/docs/en/commands" target="_blank" rel="noopener">Claude Code commands</a>；
+      <a href="https://code.claude.com/docs/en/interactive-mode" target="_blank" rel="noopener">Claude Code interactive shortcuts</a>；
+      <a href="https://code.claude.com/docs/en/desktop" target="_blank" rel="noopener">Claude Desktop Code tab shortcuts</a>。
+      <br>整理日期：2026-12-09（上一版 2026-06-26）。Codex 文档已迁移到 learn.chatgpt.com。部分命令会随版本、订阅、平台、远程/本地环境变化而隐藏。
     </footer>
   </main>
 
   <script>
     const sources = {
-      codexCli: "https://developers.openai.com/codex/cli/slash-commands",
-      codexApp: "https://developers.openai.com/codex/app/commands",
+      codexCli: "https://learn.chatgpt.com/docs/developer-commands?surface=cli",
+      codexApp: "https://learn.chatgpt.com/docs/reference/commands",
       claudeCommands: "https://code.claude.com/docs/en/commands",
       claudeInteractive: "https://code.claude.com/docs/en/interactive-mode",
       claudeDesktop: "https://code.claude.com/docs/en/desktop"
     };
+
+    const NEW = { status: "new" };
+    const CHG = { status: "changed" };
 
     const catalog = {
       codex: [
         s("Codex CLI · 会话控制", "blue", [
           r("/new", "开始新对话", "Codex CLI", "slash", "在同一个 CLI 会话里重置聊天上下文，适合切换到新任务。", ["不同于 App 新线程，也不同于 /clear。"], "", sources.codexCli),
           r("/clear", "清屏并开始新聊天", "Codex CLI", "slash", "清空终端显示并重置可见 transcript，同时开始新聊天。", ["Ctrl+L 只清终端视图，不重置当前聊天。"], "", sources.codexCli),
-          r("/resume", "恢复已保存会话", "Codex CLI", "slash", "从会话列表中恢复之前的对话。", [], "", sources.codexCli),
+          r("/resume", "恢复已保存会话", "Codex CLI", "slash", "从会话列表中恢复之前的对话。", ["在选择器里按 Ctrl+T 可预览所选会话。"], "", sources.codexCli),
           r("/fork", "分叉当前对话", "Codex CLI", "slash", "克隆当前会话到新线程，用于探索另一条路线。", [], "", sources.codexCli),
           r("/side, /btw", "侧线临时对话", "Codex CLI", "slash", "开启一个不干扰主线程的临时侧线问题。", ["/side 和 /btw 指向同一类能力。"], "", sources.codexCli),
           r("/compact", "压缩上下文", "Codex CLI", "slash", "总结长对话，释放上下文窗口，同时保留关键事实。", [], "", sources.codexCli),
+          r("/recap", "生成会话摘要", "Codex CLI", "slash", "生成当前对话摘要，但不压缩上下文。", [], "", sources.codexCli, NEW),
+          r("/rename [name]", "重命名对话", "Codex CLI", "slash", "给当前对话改名。", [], "", sources.codexCli, NEW),
+          r("/export [file.md]", "导出为 Markdown", "Codex CLI", "slash", "把对话导出为 Markdown，复制到剪贴板或写入文件。", ["需要等当前这一轮结束。"], "", sources.codexCli, NEW),
           r("/archive", "归档当前会话", "Codex CLI", "slash", "归档并退出当前 CLI 会话，保留 transcript。", ["任务运行中不可用。"], "", sources.codexCli),
           r("/delete", "永久删除当前会话", "Codex CLI", "slash", "删除当前 transcript 和派生会话并退出。", ["删除不可恢复。"], "", sources.codexCli),
           r("/quit, /exit", "退出 CLI", "Codex CLI", "slash", "离开 Codex CLI。", ["退出前确认重要改动已保存或提交。"], "", sources.codexCli)
         ]),
         s("Codex CLI · 任务与代码", "violet", [
           r("/plan", "进入规划模式", "CLI / App", "slash", "让 Codex 先提出执行计划，再进入实现。", ["App 中也可用。"], "", sources.codexCli),
-          r("/goal", "设置或查看任务目标", "CLI / App", "slash", "给长任务设置持续目标，可查看、暂停、恢复或清除。", ["App 中建议先用 /plan 打磨目标。"], "", sources.codexCli),
+          r("/goal", "设置或查看任务目标", "CLI / App", "slash", "给长任务设置持续目标，可查看、编辑、暂停、恢复或清除。", ["子命令：edit / pause / resume / clear。", "目标最长 4,000 字符。"], "", sources.codexCli),
           r("/review", "审查工作区改动", "CLI / App", "slash", "让 Codex 以 code review 视角检查当前工作树或分支差异。", [], "", sources.codexCli),
           r("/diff", "查看 Git diff", "Codex CLI", "slash", "展示已跟踪和未跟踪文件的差异，适合提交前检查。", [], "", sources.codexCli),
-          r("/mention", "引用文件或目录", "Codex CLI", "slash", "把特定路径附加到对话，让下一轮聚焦它。", [], "", sources.codexCli),
+          r("/mention", "引用文件或目录", "Codex CLI", "slash", "把特定路径附加到对话，让下一轮聚焦它。", ["也可直接输入 @ 搜索文件。"], "", sources.codexCli),
           r("/copy", "复制最新回复", "Codex CLI", "slash", "复制最近一次完成的 Codex 输出。", ["也可按 Ctrl+O。"], "", sources.codexCli),
-          r("/raw", "切换原始滚屏", "Codex CLI", "slash", "让终端选择和复制更接近原始输出。", ["默认快捷键可用 Alt+R。"], "", sources.codexCli),
+          r("/raw", "切换原始滚屏", "Codex CLI", "slash", "让终端选择和复制更接近原始输出。", ["默认快捷键 Alt+R。"], "", sources.codexCli),
+          r("/worktree", "在 Git worktree 中对话", "Codex CLI", "slash", "在托管的 Git worktree 里开始或继续对话，隔离改动。", ["任务运行中不可用。"], "", sources.codexCli, NEW),
+          r("/cd", "切换工作目录", "Codex CLI", "slash", "修改当前会话的工作目录。", ["需要主会话空闲，且没有排队输入或后台终端。"], "", sources.codexCli, NEW),
+          r("/pwd, /cwd", "显示工作目录", "Codex CLI", "slash", "打印当前会话的工作目录。", [], "", sources.codexCli, NEW),
+          r("/presets", "保存和运行预设", "Codex CLI", "slash", "保存常用 prompt 或斜杠命令并一键运行。", ["n 新建预设；s 从当前设置保存。"], "", sources.codexCli, NEW),
           r("/ps", "查看后台终端", "Codex CLI", "slash", "显示实验性后台终端和最近输出。", [], "", sources.codexCli),
           r("/stop, /clean", "停止后台终端", "Codex CLI", "slash", "停止当前会话里的后台终端任务。", ["/clean 是 /stop 的别名。"], "", sources.codexCli)
         ]),
         s("Codex CLI · 配置与工具", "green", [
-          r("/permissions", "调整权限策略", "Codex CLI", "slash", "设置 Codex 哪些操作可以不询问直接执行。", [], "", sources.codexCli),
+          r("/permissions", "调整权限策略", "Codex CLI", "slash", "设置 Codex 哪些操作可以不询问直接执行。", ["可直接传参：/permissions <profile-id> [--approval-policy=…] [--reviewer=user|auto_review]。"], "", sources.codexCli, CHG),
           r("/approve", "批准一次自动审查拒绝", "Codex CLI", "slash", "当自动审查拒绝某动作时，用它允许重试一次。", [], "", sources.codexCli),
-          r("/mcp", "查看 MCP 工具", "CLI / App", "slash", "列出已配置的 MCP 服务器和工具；CLI 支持 verbose。", [], "", sources.codexCli),
+          r("/mcp", "查看 MCP 工具", "CLI / App", "slash", "列出已配置的 MCP 服务器和工具；支持 verbose。", ["/mcp login <name> 登录某个 MCP 服务器。"], "", sources.codexCli, CHG),
           r("/ide", "引入 IDE 上下文", "Codex CLI", "slash", "把打开文件、当前选择等编辑器上下文带入下一轮。", [], "", sources.codexCli),
-          r("/agent", "切换 agent 线程", "Codex CLI", "slash", "查看或继续派生 agent 的线程。", [], "", sources.codexCli),
+          r("/agents", "Agent 指挥中心", "Codex CLI", "slash", "浏览并切换各个 agent 对话，等同于 codex agents。", ["原 /agent 已改名为 /agents。", "列表内 F3 或 / 搜索，Shift+↓/↑ 跳任务组。", "云端连接为实验功能，仅 macOS / Linux。"], "", sources.codexCli, CHG),
+          r("/subagents", "切换 subagent 线程", "Codex CLI", "slash", "用选择器切换当前活跃的 subagent 线程。", [], "", sources.codexCli, NEW),
           r("/apps", "浏览 App / Connector", "Codex CLI", "slash", "选择连接器并以 $app-slug 插入提示词。", [], "", sources.codexCli),
           r("/plugins", "浏览插件", "Codex CLI", "slash", "查看已安装和可发现插件，管理启用状态。", [], "", sources.codexCli),
           r("/hooks", "管理生命周期 hooks", "Codex CLI", "slash", "查看、信任、禁用或重新启用 hooks。", [], "", sources.codexCli),
-          r("/sandbox-add-read-dir", "给沙箱添加只读目录", "Codex CLI", "slash", "Windows 原生 CLI 专用，授权沙箱读取额外绝对路径。", ["仅 Windows。"], "仅 Windows", sources.codexCli)
+          r("/setup-default-sandbox", "配置 Windows 提权沙箱", "Codex CLI", "slash", "设置 Windows 提权沙箱；只在 Codex 退回受限 token 沙箱时出现。", ["取代旧的 /sandbox-add-read-dir（文档已不再收录）。"], "", sources.codexCli, { status: "new", limit: "仅 Windows" }),
+          r("/daemon", "后台服务控制", "Codex CLI", "slash", "安装、更新或重启后台服务。", ["重启可能打断其他对话中正在进行或排队的工作。"], "", sources.codexCli, NEW),
+          r("/warnings", "查看警告与诊断", "Codex CLI", "slash", "查看保留的警告和诊断详情。", [], "", sources.codexCli, NEW)
         ]),
         s("Codex CLI · 模型与界面", "orange", [
-          r("/model", "选择模型", "Codex CLI", "slash", "切换当前模型和可用的推理努力等级。", [], "", sources.codexCli),
+          r("/model", "选择模型", "Codex CLI", "slash", "切换当前模型和推理努力等级。", ["可直接传参：/model [model] [--reasoning=<level>] [--speed=<tier>]。"], "", sources.codexCli, CHG),
           r("/fast", "切换 Fast 模式", "Codex CLI", "slash", "当模型目录支持时，开启、关闭或查看 Fast 服务层。", [], "", sources.codexCli),
-          r("/personality", "设置沟通风格", "Codex CLI", "slash", "选择 friendly、pragmatic 或 none。", ["如果模型不支持会隐藏。"], "", sources.codexCli),
           r("/status", "查看会话状态", "CLI / App", "slash", "显示模型、权限、token、线程等状态。", [], "", sources.codexCli),
-          r("/usage", "查看账号用量", "Codex CLI", "slash", "查看 daily、weekly、cumulative token 活动或可用重置。", [], "", sources.codexCli),
+          r("/usage", "查看账号用量", "Codex CLI", "slash", "查看 daily、weekly、cumulative token 活动或可用重置。", ["可直接 /usage daily|weekly|cumulative。"], "", sources.codexCli),
+          r("/config", "终端偏好设置", "Codex CLI", "slash", "搜索并修改终端偏好，可按分组浏览，按 / 搜索，自动保存。", [], "", sources.codexCli, NEW),
           r("/debug-config", "检查配置层级", "Codex CLI", "slash", "打印配置来源、优先级和策略诊断。", [], "", sources.codexCli),
-          r("/statusline", "配置 TUI 状态栏", "Codex CLI", "slash", "选择和排序底部状态栏字段。", [], "", sources.codexCli),
-          r("/title", "配置终端标题", "Codex CLI", "slash", "选择终端窗口或 tab 标题字段。", [], "", sources.codexCli),
+          r("/statusline", "配置 TUI 状态栏", "Codex CLI", "slash", "选择和排序底部状态栏字段。", ["--clear 清空。"], "", sources.codexCli),
+          r("/title", "配置终端标题", "Codex CLI", "slash", "选择终端窗口或 tab 标题字段。", ["--clear 清空。"], "", sources.codexCli),
           r("/theme", "选择语法主题", "Codex CLI", "slash", "预览并保存终端语法高亮主题。", [], "", sources.codexCli),
+          r("/tui", "选择终端模式", "Codex CLI", "slash", "为下次启动选择 scrollback 或 fullscreen 模式。", ["需要重启生效。"], "", sources.codexCli, NEW),
           r("/keymap", "重映射 TUI 快捷键", "Codex CLI", "slash", "检查、修改并持久化键盘绑定。", [], "", sources.codexCli),
-          r("/vim", "切换 Vim 输入模式", "Codex CLI", "slash", "在 composer 默认编辑和 Vim normal/insert 行为间切换。", [], "", sources.codexCli)
+          r("/vim", "切换 Vim 输入模式", "Codex CLI", "slash", "在 composer 默认编辑和 Vim normal/insert 行为间切换。", [], "", sources.codexCli),
+          r("/voice", "语音对话", "Codex CLI", "slash", "开始或停止语音对话。", ["子命令：mute / stop / settings。", "快捷键 F8。"], "", sources.codexCli, NEW),
+          r("/pets, /pet", "终端宠物", "Codex CLI", "slash", "选择或隐藏终端宠物。", ["/pets off 隐藏。"], "", sources.codexCli, NEW)
         ]),
         s("Codex 项目与账号", "teal", [
           r("/init", "生成 AGENTS.md", "CLI / App", "slash", "在当前目录创建项目指令脚手架。", [], "", sources.codexCli),
           r("/memories", "管理记忆", "Codex CLI", "slash", "配置是否注入或生成记忆。", [], "", sources.codexCli),
           r("/skills", "浏览技能", "Codex CLI", "slash", "选择本地技能，让下一轮按特定技能工作。", [], "", sources.codexCli),
           r("/import", "导入 Claude Code 配置", "Codex CLI", "slash", "迁移 Claude Code 设置、项目文件或近期聊天。", ["本地 TUI 会话可用，任务运行中不可用。"], "", sources.codexCli),
+          r("/app", "在桌面 App 继续", "Codex CLI", "slash", "把当前会话转到 ChatGPT 桌面 App 继续。", [], "", sources.codexCli, { status: "new", limit: "仅 macOS / Windows" }),
           r("/experimental", "切换实验功能", "Codex CLI", "slash", "开启 Apps、Smart Approvals 等可选功能。", [], "", sources.codexCli),
+          r("/daybreak", "Daybreak 网络安全计划", "Codex CLI", "slash", "切换 Daybreak cyber access program。", ["OpenAI provider，且仅符合条件的账号可见。"], "", sources.codexCli, { status: "new", limit: "账号限定" }),
           r("/feedback", "提交反馈", "CLI / App", "slash", "打开反馈流程，可附带日志或诊断。", [], "", sources.codexCli),
           r("/logout", "退出登录", "Codex CLI", "slash", "清除当前本地凭据。", [], "", sources.codexCli)
         ]),
-        s("Codex App · 键盘快捷键", "gray", [
-          r("Ctrl+Shift+P / Ctrl+K", "命令菜单", "Codex App", "keyboard", "打开命令菜单。", [], "Mac: Cmd+Shift+P / Cmd+K", sources.codexApp),
-          r("Ctrl+,", "设置", "Codex App", "keyboard", "打开设置。", [], "Mac: Cmd+,", sources.codexApp),
-          r("Ctrl+/", "快捷键面板", "Codex App", "keyboard", "查看、搜索、定制或重置快捷键。", [], "Mac: Cmd+/", sources.codexApp),
-          r("Ctrl+O", "打开文件夹", "Codex App", "keyboard", "选择本地工作目录。", [], "Mac: Cmd+O", sources.codexApp),
-          r("Ctrl+[ / Ctrl+]", "后退 / 前进", "Codex App", "keyboard", "在 App 导航历史中前进或后退。", [], "Mac: Cmd+[ / Cmd+]", sources.codexApp),
-          r("Ctrl++ / Ctrl+-", "增大 / 减小字号", "Codex App", "keyboard", "调整 App 字号。", [], "Mac: Cmd++ / Cmd+-", sources.codexApp),
-          r("Ctrl+B", "切换侧边栏", "Codex App", "keyboard", "显示或隐藏侧边栏。", [], "Mac: Cmd+B", sources.codexApp),
-          r("Ctrl+Alt+B", "切换 diff 面板", "Codex App", "keyboard", "显示或隐藏差异面板。", [], "Mac: Cmd+Option+B", sources.codexApp),
-          r("Ctrl+J", "切换终端", "Codex App", "keyboard", "显示或隐藏终端。", [], "Mac: Cmd+J", sources.codexApp),
-          r("Ctrl+L", "清空终端显示", "Codex App", "keyboard", "清终端视图，不等于开始新会话。", [], "", sources.codexApp),
-          r("Ctrl+N / Ctrl+Shift+O", "新建线程", "Codex App", "keyboard", "创建一个新的本地 thread。", [], "Mac: Cmd+N / Cmd+Shift+O", sources.codexApp),
-          r("Ctrl+G", "搜索线程", "Codex App", "keyboard", "跨历史线程搜索。", [], "Mac: Cmd+G", sources.codexApp),
-          r("Ctrl+F", "当前线程内查找", "Codex App", "keyboard", "只搜索当前打开的 thread。", [], "Mac: Cmd+F", sources.codexApp),
-          r("Ctrl+Shift+[ / Ctrl+Shift+]", "上一 / 下一线程", "Codex App", "keyboard", "在线程间切换。", [], "Mac: Cmd+Shift+[ / Cmd+Shift+]", sources.codexApp),
-          r("Ctrl+M", "听写", "Codex App", "keyboard", "打开 Dictation。", ["官方表列出 macOS 快捷键；Windows 可在快捷键设置中确认或自定义。"], "Mac: Ctrl+M", sources.codexApp)
+        s("Codex CLI · 键盘快捷键", "gray", [
+          r("@", "搜索并插入文件路径", "Codex CLI", "keyboard", "在输入框里输入 @ 搜索文件，把路径插入 prompt。", [], "", sources.codexCli, NEW),
+          r("!", "运行本地 shell 命令", "Codex CLI", "keyboard", "以 ! 开头直接运行本地命令，遵循当前审批和沙箱设置。", [], "", sources.codexCli, NEW),
+          r("↑ / ↓", "恢复草稿历史", "Codex CLI", "keyboard", "在输入框里翻找之前的草稿。", [], "", sources.codexCli, NEW),
+          r("Ctrl+R", "搜索 prompt 历史", "Codex CLI", "keyboard", "交互式搜索历史 prompt；Enter 使用，Esc 取消。", [], "", sources.codexCli, NEW),
+          r("Tab", "排队追加指令", "Codex CLI", "keyboard", "Codex 工作时按 Tab，把后续 prompt 或命令排到下一轮。", [], "", sources.codexCli, NEW),
+          r("Enter", "插入到当前轮", "Codex CLI", "keyboard", "Codex 工作时按 Enter，把新指令注入当前这一轮。", [], "", sources.codexCli, NEW),
+          r("Esc Esc", "编辑上一条并分叉", "Codex CLI", "keyboard", "输入框为空时连按两次，编辑上一条消息并分叉对话。", [], "", sources.codexCli, NEW),
+          r("Ctrl+O", "复制最新回复", "Codex CLI", "keyboard", "复制最近一次完成的回复，等同 /copy。", [], "", sources.codexCli, NEW),
+          r("Alt+R", "切换原始滚屏", "Codex CLI", "keyboard", "默认绑定，等同 /raw。", [], "", sources.codexCli, NEW),
+          r("Ctrl+T", "预览会话", "Codex CLI", "keyboard", "在 /resume 选择器中预览所选对话。", [], "", sources.codexCli, NEW),
+          r("F8", "开始 / 停止语音", "Codex CLI", "keyboard", "等同 /voice。", [], "", sources.codexCli, NEW),
+          r("F3 / /", "在 /agents 中搜索", "Codex CLI", "keyboard", "按名称、prompt 或目录搜索 agent 列表。", [], "", sources.codexCli, NEW),
+          r("Shift+↓ / Shift+↑", "跳到下 / 上一个任务组", "Codex CLI", "keyboard", "在 /agents 列表的任务组之间跳转。", [], "", sources.codexCli, NEW),
+          r("Ctrl+C", "关闭会话", "Codex CLI", "keyboard", "关闭当前 CLI 会话。", [], "", sources.codexCli, NEW)
+        ]),
+        s("Codex App · 通用与面板", "gray", [
+          r("Ctrl+Shift+P / Ctrl+K", "命令菜单", "Codex App", "keyboard", "打开命令菜单。", [], "Cmd+Shift+P / Cmd+K", sources.codexApp),
+          r("Ctrl+,", "设置", "Codex App", "keyboard", "打开设置。", [], "Cmd+,", sources.codexApp),
+          r("Ctrl+/", "快捷键面板", "Codex App", "keyboard", "查看、搜索、定制或重置快捷键。", [], "Cmd+/", sources.codexApp),
+          r("Ctrl+O", "打开文件夹", "Codex App", "keyboard", "选择本地工作目录。", ["仅 Codex 和 Work 模式。"], "Cmd+O", sources.codexApp),
+          r("Ctrl+[ / Ctrl+]", "后退 / 前进", "Codex App", "keyboard", "在 App 导航历史中前进或后退。", ["也可用鼠标侧键。"], "Cmd+[ / Cmd+]", sources.codexApp),
+          r("Ctrl++ / Ctrl+- / Ctrl+0", "字号增大 / 减小 / 重置", "Codex App", "keyboard", "调整或重置 App 字号。", ["新增 Ctrl+0 重置。"], "Cmd++ / Cmd+- / Cmd+0", sources.codexApp, CHG),
+          r("Ctrl+B / Ctrl+Shift+S", "切换侧边栏", "Codex App", "keyboard", "显示或隐藏侧边栏。", ["新增备用键 Ctrl+Shift+S。"], "Cmd+B / Cmd+Shift+S", sources.codexApp, CHG),
+          r("Ctrl+J", "切换底部面板", "Codex App", "keyboard", "显示或隐藏底部面板（仅 Codex）。", ["以前是切换终端；终端现在用 Ctrl+`。"], "Cmd+J", sources.codexApp, CHG),
+          r("Ctrl+`", "切换终端", "Codex App", "keyboard", "显示或隐藏终端（仅 Codex）。", ["macOS 同样用 Control。"], "", sources.codexApp, NEW),
+          r("Ctrl+L / Ctrl+K", "清空终端显示", "Codex App", "keyboard", "终端聚焦时清视图，不等于开始新会话。", ["新增备用键 Ctrl+K。"], "Ctrl+L / Cmd+K", sources.codexApp, CHG),
+          r("Shift+Esc", "清除所有未读", "Codex App", "keyboard", "清除全部未读标记（仅 Codex）。", [], "", sources.codexApp, NEW),
+          r("Ctrl+Alt+B", "对话与标签间切换", "Codex App", "keyboard", "全视图下在对话和标签页之间切换；分屏时显示或隐藏标签。", ["以前是切换 diff 面板。"], "Cmd+Option+B", sources.codexApp, CHG),
+          r("Ctrl+Shift+F", "进入 / 退出全视图", "Codex App", "keyboard", "切换工作区全视图。", [], "Cmd+Shift+F", sources.codexApp, NEW),
+          r("Ctrl+P", "搜索文件", "Codex App", "keyboard", "在工作区里搜索文件（仅 Codex）。", [], "Cmd+P", sources.codexApp, NEW),
+          r("Ctrl+Shift+E", "切换文件树", "Codex App", "keyboard", "显示或隐藏文件树（仅 Codex）。", [], "Cmd+Shift+E", sources.codexApp, NEW),
+          r("Ctrl+Shift+G", "打开 review 标签", "Codex App", "keyboard", "打开代码审查标签页（仅 Codex）。", [], "", sources.codexApp, NEW)
+        ]),
+        s("Codex App · 对话与模式", "gray", [
+          r("Ctrl+N / Ctrl+Shift+O", "新建对话", "Codex App", "keyboard", "创建一个新的本地对话。", [], "Cmd+N / Cmd+Shift+O", sources.codexApp),
+          r("Ctrl+Alt+O", "新建独立对话", "Codex App", "keyboard", "新建一个不绑定项目的对话（仅 Codex）。", [], "Cmd+Option+O", sources.codexApp, NEW),
+          r("Ctrl+Alt+S", "打开侧聊", "Codex App", "keyboard", "打开 side chat（仅 Codex）。", [], "Cmd+Option+S", sources.codexApp, NEW),
+          r("Ctrl+Shift+A", "归档对话", "Codex App", "keyboard", "归档当前对话。", [], "Cmd+Shift+A", sources.codexApp, NEW),
+          r("Ctrl+Alt+P", "置顶 / 取消置顶", "Codex App", "keyboard", "置顶或取消置顶当前对话。", [], "Cmd+Option+P", sources.codexApp, NEW),
+          r("Ctrl+Alt+R", "重命名对话", "Codex App", "keyboard", "重命名当前对话。", [], "Cmd+Option+R", sources.codexApp, NEW),
+          r("Ctrl+F", "当前对话内查找", "Codex App", "keyboard", "只搜索当前打开的对话。", ["跨对话搜索默认未绑定快捷键，可在设置里指定。"], "Cmd+F", sources.codexApp),
+          r("Ctrl+G / Shift+F3", "下一个 / 上一个匹配", "Codex App", "keyboard", "在当前对话的查找结果间跳转。", ["Ctrl+G 以前标为搜索线程，现为查找下一个。"], "Cmd+G / Cmd+Shift+G", sources.codexApp, CHG),
+          r("Ctrl+Shift+[ / Ctrl+Shift+]", "上一 / 下一对话或标签", "Codex App", "keyboard", "在对话或标签页之间切换。", ["备用键：Ctrl+Shift+Tab / Ctrl+Tab，Ctrl+PgUp / Ctrl+PgDn。"], "Cmd+Shift+[ / Cmd+Shift+]", sources.codexApp, CHG),
+          r("Ctrl+Alt+A", "下一个待处理对话", "Codex App", "keyboard", "跳到下一个需要你处理的对话（仅 Codex）。", [], "Cmd+Option+A", sources.codexApp, NEW),
+          r("Ctrl+1-9", "跳到第 1–9 个对话", "Codex App", "keyboard", "按位置直接打开对话。", ["Ctrl+Alt+1–6 打开最近的 1–6 个对话。"], "Cmd+1-9", sources.codexApp, NEW),
+          r("Ctrl+Shift+M", "模型选择器", "Codex App", "keyboard", "打开模型选择器。", ["Alt+M（Mac：Ctrl+Cmd+M）打开最近使用的模型。"], "", sources.codexApp, NEW),
+          r("Ctrl+Alt+Shift+O", "项目选择器", "Codex App", "keyboard", "打开项目选择器。", [], "Cmd+Option+Shift+O", sources.codexApp, NEW),
+          r("Alt+1 / Alt+2 / Alt+3", "切换 Chat / Work / Codex", "Codex App", "keyboard", "在三种工作界面之间切换。", [], "Ctrl+1 / Ctrl+2 / Ctrl+3", sources.codexApp, NEW),
+          r("Ctrl+Alt+U", "切换 Activity 视图", "Codex App", "keyboard", "显示或隐藏活动视图。", [], "Cmd+Option+U", sources.codexApp, NEW),
+          r("Ctrl+Shift+V", "开始语音对话", "Codex App", "keyboard", "开始语音对话。", ["官方只列出 macOS 快捷键，Windows 可在快捷键设置中自定义。"], "", sources.codexApp, { status: "changed", limit: "仅 macOS" })
         ]),
         s("Codex App · 深层链接", "red", [
-          r("codex://threads/new", "新建本地线程", "Codex App", "link", "从外部链接打开一个新本地 thread。", [], "", sources.codexApp),
-          r("codex://new?<query>", "带参数新建线程", "Codex App", "link", "用 prompt、path 或 originUrl 参数创建线程。", ["至少包含一个有效 query。"], "", sources.codexApp),
-          r("codex://threads/<thread-id>", "打开本地线程", "Codex App", "link", "thread-id 必须是 session UUID。", [], "", sources.codexApp),
-          r("codex://settings", "打开设置", "Codex App", "link", "直接打开 Codex 设置页。", [], "", sources.codexApp),
+          r("codex://threads/new", "新建本地对话", "Codex App", "link", "从外部链接打开一个新的本地对话。", [], "", sources.codexApp),
+          r("codex://new?<query>", "带参数新建对话", "Codex App", "link", "用 prompt、path 或 originUrl 参数创建对话。", ["至少包含一个有效 query。"], "", sources.codexApp),
+          r("codex://threads/<thread-id>", "打开本地对话", "Codex App", "link", "thread-id 必须是 session UUID。", [], "", sources.codexApp),
+          r("codex://settings", "打开设置", "Codex App", "link", "直接打开 Codex 设置页。", ["无法识别的 settings 子路径会回落到设置首页。", "子页：settings/browser-use、settings/computer-use/google-chrome。"], "", sources.codexApp),
+          r("codex://settings/connections/<type>", "远程连接设置", "Codex App", "link", "打开 computer、devices 或 ssh 连接设置。", [], "", sources.codexApp, NEW),
+          r("codex://settings/connections/ssh/add?name=<host>", "添加 SSH 连接", "Codex App", "link", "把 ~/.ssh/config 里的 host 别名添加为连接。", ["host 必须存在于 ~/.ssh/config；默认不自动连接。"], "", sources.codexApp, NEW),
           r("codex://skills", "打开 Skills", "Codex App", "link", "直接打开技能页。", [], "", sources.codexApp),
-          r("codex://automations", "打开 Automations", "Codex App", "link", "打开自动化页面并进入创建流程。", [], "", sources.codexApp),
-          r("codex://plugins/...", "打开或安装插件", "Codex App", "link", "支持 marketplace 安装链接、本地 marketplace 和插件详情页。", [], "", sources.codexApp)
+          r("codex://automations", "打开 Scheduled", "Codex App", "link", "打开 Scheduled 页面并直接进入创建流程。", [], "", sources.codexApp),
+          r("codex://plugins/...", "打开或安装插件", "Codex App", "link", "支持 install/<name>?marketplace=…、本地 marketplacePath 和插件详情页。", ["安装链接只接受 marketplace 参数。"], "", sources.codexApp),
+          r("codex://pets/install?name=<pet>&imageUrl=<url>", "安装宠物", "Codex App", "link", "启动宠物安装流程。", ["imageUrl 必须是 HTTPS；参数无效时链接不做任何事。"], "", sources.codexApp, NEW)
         ])
       ],
       claude: [
         s("Claude Code · 会话与上下文", "orange", [
           r("/clear [name]", "开始新对话", "Claude Code", "slash", "清空当前上下文，旧对话保留在 /resume。", ["别名：/reset、/new。"], "", sources.claudeCommands),
           r("/compact [instructions]", "压缩上下文", "Claude Code", "slash", "总结当前对话以释放上下文，可传入摘要重点。", [], "", sources.claudeCommands),
+          r("/autocompact [auto|<tokens>]", "设置自动压缩阈值", "Claude Code", "slash", "设置自动压缩触发的上下文窗口阈值。", ["需要 v2.1.221+。"], "", sources.claudeCommands, NEW),
           r("/context [all]", "查看上下文占用", "Claude Code", "slash", "用彩色网格展示上下文使用情况和优化建议。", [], "", sources.claudeCommands),
-          r("/resume [session]", "恢复会话", "Claude Code", "slash", "按 ID 或名称恢复会话，也可打开会话选择器。", ["别名：/continue。"], "", sources.claudeCommands),
+          r("/resume [session]", "恢复会话", "Claude Code", "slash", "按 ID 或名称恢复会话，也可打开会话选择器。", ["别名：/continue。", "v2.1.285+ 恢复仍在运行的会话时会直接附着，当前对话转入后台。"], "", sources.claudeCommands, CHG),
+          r("/btw [question]", "顺带问一句", "Claude Code", "slash", "问一个侧问题，不写入对话历史；无参数时显示上一个侧问题。", [], "", sources.claudeCommands, NEW),
           r("/branch [name]", "分支当前对话", "Claude Code", "slash", "从当前点复制一条会话分支，尝试不同方向。", [], "", sources.claudeCommands),
           r("/rewind", "回退到之前点", "Claude Code", "slash", "回退对话或代码到检查点，也可从某条消息总结。", ["别名：/checkpoint、/undo。"], "", sources.claudeCommands),
           r("/recap", "生成一行会话摘要", "Claude Code", "slash", "手动生成当前会话摘要。", [], "", sources.claudeCommands),
@@ -479,9 +616,10 @@
           r("/memory", "编辑记忆文件", "Claude Code", "slash", "编辑 CLAUDE.md，管理 auto-memory 和相关条目。", [], "", sources.claudeCommands),
           r("/add-dir <path>", "添加工作目录", "Claude Code", "slash", "给当前会话临时增加文件访问目录。", [], "", sources.claudeCommands),
           r("/cd <path>", "移动会话目录", "Claude Code", "slash", "把会话迁移到新的工作目录，并追加新目录 CLAUDE.md。", ["需要 v2.1.169+。"], "", sources.claudeCommands),
+          r("/import [codex|gemini|cursor]", "从其他工具导入配置", "Claude Code", "slash", "把 OpenAI Codex、Gemini CLI 或 Cursor 的配置迁移到 Claude Code。", ["支持 --dry-run、--yes。", "Cursor 需要 v2.1.265+；Bedrock、Vertex、Foundry 等第三方 provider 不可用。"], "", sources.claudeCommands, NEW),
           r("/ide", "管理 IDE 集成", "Claude Code", "slash", "查看 IDE 集成状态并管理连接。", [], "", sources.claudeCommands),
           r("/diff", "打开交互式 diff", "Claude Code", "slash", "查看未提交改动和每轮变更。", [], "", sources.claudeCommands),
-          r("/copy [N]", "复制助手回复", "Claude Code", "slash", "复制最近或第 N 近的助手回复，代码块可选择。", [], "", sources.claudeCommands),
+          r("/copy [N]", "复制助手回复", "Claude Code", "slash", "复制最近或第 N 近的助手回复，代码块可选择。", ["在选择器里按 w 写入文件而不是剪贴板，适合 SSH 场景。"], "", sources.claudeCommands, CHG),
           r("/desktop, /app", "在 Desktop 继续", "Claude Code", "slash", "把当前 CLI 会话保存并转到 Claude Desktop Code tab。", ["需要 macOS 或 Windows，且为 Claude 订阅登录。"], "", sources.claudeCommands),
           r("/terminal-setup", "配置终端按键", "Claude Code", "slash", "为 Shift+Enter 等快捷键配置终端。", ["仅在需要的终端中显示。"], "", sources.claudeCommands)
         ]),
@@ -489,11 +627,15 @@
           r("/model [model]", "切换模型", "Claude Code", "slash", "选择模型并保存为新会话默认值；可临时切换。", [], "", sources.claudeCommands),
           r("/effort [level|auto]", "设置努力等级", "Claude Code", "slash", "设置 low、medium、high、xhigh、max 或 ultracode 等等级。", ["可用等级取决于模型。"], "", sources.claudeCommands),
           r("/fast [on|off]", "切换 fast mode", "Claude Code", "slash", "开启或关闭快速模式。", [], "", sources.claudeCommands),
+          r("/status", "查看状态", "Claude Code", "slash", "打开设置的 Status 页，显示版本、模型、账号和连接状态。", [], "", sources.claudeCommands, NEW),
           r("/config [key=value]", "打开或设置配置", "Claude Code", "slash", "打开设置界面；也可直接传 key=value。", ["别名：/settings。"], "", sources.claudeCommands),
+          r("/update-config [request]", "用自然语言改设置", "Claude Code", "slash", "描述想要的设置变化，由 Claude 编辑 settings.json。", ["Skill。"], "", sources.claudeCommands, NEW),
           r("/permissions", "管理工具权限", "Claude Code", "slash", "管理 allow、ask、deny 规则和工作目录。", ["别名：/allowed-tools。"], "", sources.claudeCommands),
+          r("/auto-mode-setup", "生成 auto mode 环境配置", "Claude Code", "slash", "根据项目和会话历史起草 autoMode.environment 条目。", ["v2.1.228+（原生 Windows v2.1.233+）。"], "", sources.claudeCommands, NEW),
           r("/sandbox", "切换沙箱模式", "Claude Code", "slash", "在支持的平台上切换 sandbox mode。", ["平台限定。"], "", sources.claudeCommands),
-          r("/theme", "更改主题", "Claude Code", "slash", "选择 auto、亮色、暗色、色盲友好或自定义主题。", [], "", sources.claudeCommands),
-          r("/tui [default|fullscreen]", "切换终端 UI 渲染器", "Claude Code", "slash", "设置默认或 fullscreen renderer，并带着当前会话重启。", [], "", sources.claudeCommands),
+          r("/output-style [style]", "切换输出风格", "Claude Code", "slash", "列出或切换 output style。", ["需要 v2.1.269+。"], "", sources.claudeCommands, NEW),
+          r("/theme", "更改主题", "Claude Code", "slash", "选择 auto、亮色、暗色、色盲友好或自定义主题。", ["选择器里按 Ctrl+T 切换代码块语法高亮。"], "", sources.claudeCommands),
+          r("/tui [classic|fullscreen]", "切换终端 UI 渲染器", "Claude Code", "slash", "设置 classic 或 fullscreen renderer，并带着当前会话重启。", ["参数 default 现称 classic（v2.1.327+）。"], "", sources.claudeCommands, CHG),
           r("/focus", "切换专注视图", "Claude Code", "slash", "只显示最近 prompt、工具摘要和最终回复。", ["仅 fullscreen rendering。"], "", sources.claudeCommands),
           r("/color [color|default]", "设置 prompt bar 颜色", "Claude Code", "slash", "设置当前会话提示栏颜色。", [], "", sources.claudeCommands),
           r("/scroll-speed", "调整滚轮速度", "Claude Code", "slash", "交互式调整鼠标滚轮速度。", ["仅 fullscreen rendering，JetBrains IDE terminal 不支持。"], "", sources.claudeCommands),
@@ -501,44 +643,67 @@
           r("/statusline", "配置状态栏", "Claude Code", "slash", "配置 Claude Code 状态行。", [], "", sources.claudeCommands)
         ]),
         s("Claude Code · Agent / MCP / 插件", "violet", [
-          r("/agents", "管理 agents", "Claude Code", "slash", "管理 sub-agent 配置。", [], "", sources.claudeCommands),
+          r("/agents", "subagent 管理提示", "Claude Code", "slash", "打印提示：让 Claude 创建或管理 subagent，或直接编辑 .claude/agents/。", ["v2.1.197 及更早版本会打开交互界面。"], "", sources.claudeCommands, CHG),
           r("/background, /bg", "转为后台 agent", "Claude Code", "slash", "让当前会话作为后台 agent 继续运行并释放终端。", [], "", sources.claudeCommands),
-          r("/fork <directive>", "派生后台 subagent", "Claude Code", "slash", "派生继承当前对话的后台 subagent 去做指定任务。", [], "", sources.claudeCommands),
+          r("/fork [prompt]", "复制到后台会话", "Claude Code", "slash", "把当前对话复制到一个新的后台会话里继续。", ["只有关闭 agent view 时才派生 subagent；派生 subagent 请用 /subtask。"], "", sources.claudeCommands, CHG),
+          r("/subtask <task>", "派生 subagent", "Claude Code", "slash", "派生继承完整对话的 subagent，结果回到当前对话。", [], "", sources.claudeCommands, NEW),
+          r("/list-agents, /peers", "列出可通信的 agent", "Claude Code", "slash", "列出 subagent、团队成员和其他可发消息的会话。", ["需要开启跨会话消息；队友行需要 v2.1.239+。"], "", sources.claudeCommands, NEW),
           r("/tasks, /bashes", "查看后台任务", "Claude Code", "slash", "查看和管理后台运行事项。", [], "", sources.claudeCommands),
           r("/stop", "停止当前后台会话", "Claude Code", "slash", "附着后台会话时可停止它，保留 transcript 和 worktree。", [], "", sources.claudeCommands),
           r("/mcp [...]", "管理 MCP 连接", "Claude Code", "slash", "重连、启用或禁用 MCP server，并处理 OAuth。", [], "", sources.claudeCommands),
           r("/plugin [subcommand]", "管理插件", "Claude Code", "slash", "打开插件菜单，或 list/install/enable/disable。", [], "", sources.claudeCommands),
           r("/reload-plugins [--force]", "重载插件", "Claude Code", "slash", "应用插件更改而无需重启。", [], "", sources.claudeCommands),
-          r("/reload-skills", "重新扫描 skills", "Claude Code", "slash", "让会话发现磁盘上新增或改变的 skills。", ["v2.1.152+。"], "", sources.claudeCommands),
+          r("/plugin-authoring", "插件 / mod 编写参考", "Claude Code", "slash", "加载编写 mod 的参考资料。", ["Skill；需要 v2.1.287+。"], "", sources.claudeCommands, NEW),
           r("/skills", "列出 skills", "Claude Code", "slash", "查看可用 skills，支持按 token 数排序和隐藏。", [], "", sources.claudeCommands),
+          r("/reload-skills", "重新扫描 skills", "Claude Code", "slash", "让会话发现磁盘上新增或改变的 skills。", ["v2.1.152+。"], "", sources.claudeCommands),
+          r("/skill-doctor", "skill 体检", "Claude Code", "slash", "显示每个 skill 的上下文占用和使用频率。", ["需要 v2.1.252+。"], "", sources.claudeCommands, NEW),
+          r("/workflow-authoring", "workflow 脚本参考", "Claude Code", "slash", "加载动态 workflow 脚本编写参考。", ["Skill；v2.1.248+，需开启 dynamic workflows。"], "", sources.claudeCommands, NEW),
           r("/hooks", "查看 hooks", "Claude Code", "slash", "查看工具事件 hook 配置。", [], "", sources.claudeCommands)
         ]),
         s("Claude Code · 审查与工作流", "red", [
           r("/plan [description]", "进入 plan mode", "Claude Code", "slash", "从 prompt 直接进入计划模式，可附带任务描述。", [], "", sources.claudeCommands),
-          r("/goal [condition|clear]", "设置持续目标", "Claude Code", "slash", "让 Claude 跨轮工作直到条件达成；可 clear/stop/off/reset。", [], "", sources.claudeCommands),
-          r("/code-review [...]", "审查当前 diff", "Claude Code", "slash", "查正确性 bug，并关注复用、简化和效率；可 --fix 或 --comment。", [], "", sources.claudeCommands),
-          r("/review [PR]", "审查 GitHub PR", "Claude Code", "slash", "用同一 review engine 审查 PR；无参数列出可选 PR。", [], "", sources.claudeCommands),
+          r("/goal [condition|clear]", "设置持续目标", "Claude Code", "slash", "让 Claude 跨轮工作直到条件达成。", ["清除可用 clear、stop、off、reset、none、cancel。"], "", sources.claudeCommands),
+          r("/code-review [...]", "审查当前 diff", "Claude Code", "slash", "查正确性 bug，并关注复用、简化和效率。", ["参数：--fix、--comment、--max-findings n|all。", "ultra 云端审查可 --post（v2.1.227+），支持 GitLab MR（v2.1.257+）。", "别名：/ship:review。"], "", sources.claudeCommands, CHG),
+          r("/review [target]", "/code-review 的别名", "Claude Code", "slash", "与 /code-review 相同；无参数时沿用上次 effort 审查当前 diff。", ["不再列出可选 PR。"], "", sources.claudeCommands, CHG),
           r("/security-review", "安全审查", "Claude Code", "slash", "分析当前分支待提交改动里的安全风险。", [], "", sources.claudeCommands),
           r("/simplify [target]", "简化改动", "Claude Code", "slash", "审查可清理之处并应用修复。", ["v2.1.154+ 后不再找正确性 bug。"], "", sources.claudeCommands),
           r("/run", "运行并观察 App", "Claude Code", "slash", "启动并驱动项目应用，确认变化真的可用。", ["Skill；需要 v2.1.145+。"], "", sources.claudeCommands),
           r("/verify", "验证改动", "Claude Code", "slash", "构建、运行并观察项目 app，而不只依赖测试。", ["Skill；需要 v2.1.145+。"], "", sources.claudeCommands),
           r("/run-skill-generator", "生成项目运行技能", "Claude Code", "slash", "教 /run 和 /verify 如何从干净环境启动并验证项目。", ["需要 v2.1.145+。"], "", sources.claudeCommands),
-          r("/batch <instruction>", "批量并行改动", "Claude Code", "slash", "研究代码库、拆分 5-30 个独立单元，并用后台 subagent 实施。", ["需要 git repository。"], "", sources.claudeCommands),
+          r("/ship [level] [pr] [+bot]", "提交、开 PR 并盯到通过", "Claude Code", "slash", "commit + push、开 PR、审查，然后监听并自动修复。", ["Skill；/ship stop 结束监听。"], "", sources.claudeCommands, NEW),
+          r("/steward [pr] [+bot]", "托管 PR", "Claude Code", "slash", "监听并自动修复 PR，不做 /ship 的首轮审查。", ["Skill；别名：/ship:steward。"], "", sources.claudeCommands, NEW),
+          r("/batch <instruction>", "批量并行改动", "Claude Code", "slash", "研究代码库、拆分 5-30 个独立单元，并用后台 subagent 实施。", ["需要 git 仓库或 WorktreeCreate hook；非 git 目录需 v2.1.281+。"], "", sources.claudeCommands, CHG),
           r("/deep-research <question>", "深度研究", "Claude Code", "slash", "展开网页搜索、抓取和交叉验证来源，生成带引用报告。", [], "", sources.claudeCommands),
           r("/loop [interval] [prompt]", "循环运行 prompt", "Claude Code", "slash", "按间隔或自节奏重复运行任务。", ["别名：/proactive。"], "", sources.claudeCommands),
           r("/schedule [description]", "创建 routines", "Claude Code", "slash", "创建、更新、列出或运行 Anthropic 云端 routines。", ["别名：/routines。"], "", sources.claudeCommands),
           r("/workflows", "打开 workflow 进度", "Claude Code", "slash", "查看、暂停、恢复或保存运行/完成的 workflows。", [], "", sources.claudeCommands),
-          r("/ultraplan <prompt>", "云端深度计划", "Claude Code", "slash", "在 ultraplan session 起草计划，浏览器审阅后执行或发回终端。", [], "", sources.claudeCommands),
           r("/ultrareview [PR]", "云端深度审查", "Claude Code", "slash", "多 agent 云沙箱审查；现在推荐 /code-review ultra。", ["作为别名保留。"], "", sources.claudeCommands),
-          r("/autofix-pr [prompt]", "自动修 PR", "Claude Code", "slash", "启动 Claude Code on the web 监听当前分支 PR 并修 CI / review 评论。", ["需要 gh CLI 和 Claude Code on the web。"], "", sources.claudeCommands)
+          r("/autofix-pr [prompt]", "自动修 PR", "Claude Code", "slash", "启动 Claude Code on the web 监听当前分支 PR 并修 CI / review 评论。", ["需要 gh CLI 和 Claude Code on the web。"], "", sources.claudeCommands),
+          r("/ultraplan <prompt>", "云端深度计划（已移除）", "Claude Code", "slash", "已移除，改用 plan mode。以前会把规划任务发到云端，在浏览器审阅。", [], "", sources.claudeCommands, { status: "changed", limit: "已移除" })
+        ]),
+        s("Claude Code · Artifacts 与设计", "pink", [
+          r("/artifacts", "管理 artifacts", "Claude Code", "slash", "列出、附加、打开或复制你拥有或共享给你的 artifacts 链接。", [], "", sources.claudeCommands, NEW),
+          r("/design [brief]", "生成设计稿", "Claude Code", "slash", "把 UI mockup、落地页、海报等起草为 Claude Design artifact。", ["/design consent、/design revoke 授权或撤回访问。", "需要 v2.1.265+；第三方 provider 不可用。"], "", sources.claudeCommands, NEW),
+          r("/design-sync [hint]", "同步设计系统", "Claude Code", "slash", "把仓库里的 React 设计系统发布到 claude.ai。", ["Skill；v2.1.329+；先用 /design-login 授权。"], "", sources.claudeCommands, NEW),
+          r("/design-login", "授权设计系统访问", "Claude Code", "slash", "为 /design-sync 授权设计系统访问。", ["独立的 claude.ai/design 于 2026-12-14 关闭。"], "", sources.claudeCommands, NEW),
+          r("/slides [brief]", "生成幻灯片", "Claude Code", "slash", "生成 Claude Slides artifact。", ["Skill；v2.1.265+，需要 Slides 模板。"], "", sources.claudeCommands, NEW),
+          r("/whiteboard [brief]", "生成白板", "Claude Code", "slash", "生成 Claude Whiteboards artifact。", ["Skill；v2.1.323+。"], "", sources.claudeCommands, NEW),
+          r("/motion [brief]", "生成动画", "Claude Code", "slash", "生成 Claude Motion 动画 artifact。", ["仅 Desktop App 和云端会话；Team / Enterprise。"], "", sources.claudeCommands, { status: "new", limit: "Desktop / 云端" }),
+          r("/dataviz [request]", "图表设计指导", "Claude Code", "slash", "加载图表、仪表盘设计指导。", ["Skill。"], "", sources.claudeCommands, NEW),
+          r("/artifact-diagramming", "artifact 图示指导", "Claude Code", "slash", "加载在 artifact 中画图示的指导。", ["Skill；v2.1.221+。"], "", sources.claudeCommands, NEW),
+          r("/artifact-capabilities", "artifact 运行时能力", "Claude Code", "slash", "加载 artifact 运行时能力参考（连接器、文件下载等）。", ["Skill；部分支持 artifact 的会话可用。"], "", sources.claudeCommands, NEW),
+          r("/claude-in-chrome [task]", "让 Claude 操作浏览器", "Claude Code", "slash", "通过 Claude in Chrome 在你的浏览器里执行任务。", ["Skill。"], "", sources.claudeCommands, NEW)
         ]),
         s("Claude Code · 账号 / 平台 / 诊断", "teal", [
-          r("/advisor [model|off]", "启用第二模型顾问", "Claude Code", "slash", "在任务关键时刻咨询第二模型。", ["需要 v2.1.98+。"], "", sources.claudeCommands),
-          r("/claude-api [...]", "加载 Claude API 参考", "Claude Code", "slash", "加载 API 参考、迁移旧代码或 Managed Agents onboarding。", [], "", sources.claudeCommands),
+          r("/access", "查看验证计划", "Claude Code", "slash", "只读列出账号所在的验证计划（如 Cyber Verification Program）。", ["需要 Claude 订阅和 v2.1.334+。"], "", sources.claudeCommands, NEW),
+          r("/advisor [model|off]", "启用第二模型顾问", "Claude Code", "slash", "在任务关键时刻咨询第二模型，可选 fable、opus、sonnet 或完整模型 ID。", ["需要 v2.1.98+；非交互参数形式需 v2.1.260+。"], "", sources.claudeCommands, CHG),
+          r("/claude-api [subcommand]", "Claude API 参考", "Claude Code", "slash", "加载 API 参考，或迁移、升级、Managed Agents、成本 / 延迟优化等子命令。", ["Skill。"], "", sources.claudeCommands, CHG),
+          r("/claude-approvals [request]", "调整 Claude Approvals", "Claude Code", "slash", "编辑、解释或调优 Claude Approvals 策略文件和分类器。", ["Skill；v2.1.331+。"], "", sources.claudeCommands, NEW),
           r("/chrome", "配置 Claude in Chrome", "Claude Code", "slash", "管理 Chrome 集成设置。", [], "", sources.claudeCommands),
           r("/debug [description]", "启用调试日志并排障", "Claude Code", "slash", "开启会话 debug log 并围绕问题分析。", [], "", sources.claudeCommands),
-          r("/doctor", "诊断安装与设置", "Claude Code", "slash", "检查安装、配置和环境，按 f 可让 Claude 修复。", [], "", sources.claudeCommands),
-          r("/feedback [report]", "提交反馈", "Claude Code", "slash", "提交反馈、bug 或分享对话。", ["别名：/bug、/share。"], "", sources.claudeCommands),
+          r("/doctor [prompt-audit [path]]", "诊断安装与设置", "Claude Code", "slash", "检查安装、配置和环境，提出修复，你确认后才应用。", ["Skill；别名：/checkup。", "prompt-audit 需要 v2.1.283+。"], "", sources.claudeCommands, CHG),
+          r("/feedback", "提交反馈", "Claude Code", "slash", "打开反馈对话框。", [], "", sources.claudeCommands, CHG),
+          r("/bug, /share", "报告 bug", "Claude Code", "slash", "报告 bug 或分享对话，与 /feedback 共用对话框。", ["v2.1.212 前 /bug、/share 是 /feedback 的别名。"], "", sources.claudeCommands, CHG),
           r("/fewer-permission-prompts", "减少权限提示", "Claude Code", "slash", "扫描 transcript，把常见只读 Bash/MCP 调用加入 allowlist。", ["Skill。"], "", sources.claudeCommands),
           r("/heapdump", "写入堆快照", "Claude Code", "slash", "将 JS heap snapshot 和内存分解写到 Desktop 或 home。", [], "", sources.claudeCommands),
           r("/help", "显示帮助", "Claude Code", "slash", "查看帮助和可用命令。", [], "", sources.claudeCommands),
@@ -548,11 +713,13 @@
           r("/login", "登录 Anthropic 账号", "Claude Code", "slash", "登录账号。", [], "", sources.claudeCommands),
           r("/logout", "退出登录", "Claude Code", "slash", "退出 Anthropic 账号。", [], "", sources.claudeCommands),
           r("/mobile, /ios, /android", "显示移动 App 二维码", "Claude Code", "slash", "展示下载 Claude mobile app 的二维码。", [], "", sources.claudeCommands),
-          r("/passes", "分享 Claude Code 免费周", "Claude Code", "slash", "账号符合条件时显示。", ["账号资格限定。"], "", sources.claudeCommands),
+          r("/passes", "分享 Claude Code 免费周", "Claude Code", "slash", "账号符合条件时显示。", [], "", sources.claudeCommands, { limit: "账号限定" }),
           r("/powerup", "互动学习功能", "Claude Code", "slash", "通过快速课程和动画 demo 发现 Claude Code 功能。", [], "", sources.claudeCommands),
-          r("/privacy-settings", "隐私设置", "Claude Code", "slash", "查看和更新隐私设置。", ["Pro 和 Max 计划可用。"], "", sources.claudeCommands),
+          r("/privacy-settings", "隐私设置", "Claude Code", "slash", "查看和更新隐私设置。", ["Pro、Max 和 Ultra 计划可用。"], "", sources.claudeCommands, CHG),
           r("/radio", "打开 Claude FM", "Claude Code", "slash", "在浏览器打开 lo-fi radio；无浏览器时打印 stream URL。", ["Bedrock、Vertex、Foundry 不可用。"], "", sources.claudeCommands),
+          r("/rate-limit-options", "达到限额后的选项", "Claude Code", "slash", "显示达到用量限制后继续工作的几种方式。", ["需要 claude.ai 订阅。"], "", sources.claudeCommands, NEW),
           r("/release-notes", "查看版本更新", "Claude Code", "slash", "在交互式版本选择器中查看 changelog。", [], "", sources.claudeCommands),
+          r("/restart, /update", "重启以应用更新", "Claude Code", "slash", "重启并恢复当前会话，以应用新版本。", ["Pro / Max / Ultra；原生 macOS / Linux（不含 WSL）；v2.1.288+。"], "", sources.claudeCommands, { status: "new", limit: "macOS / Linux" }),
           r("/remote-control, /rc", "允许远程控制", "Claude Code", "slash", "让 claude.ai 可远程控制当前会话。", [], "", sources.claudeCommands),
           r("/remote-env", "选择云端默认环境", "Claude Code", "slash", "为 cloud agents 选择默认环境。", [], "", sources.claudeCommands),
           r("/setup-bedrock", "配置 Amazon Bedrock", "Claude Code", "slash", "配置 Bedrock 鉴权、区域和模型 pin。", ["仅 CLAUDE_CODE_USE_BEDROCK=1 时可见。"], "", sources.claudeCommands),
@@ -562,117 +729,207 @@
           r("/upgrade", "打开升级页面", "Claude Code", "slash", "切换到更高计划。", [], "", sources.claudeCommands),
           r("/usage", "查看用量", "Claude Code", "slash", "显示会话成本、计划限制和活动统计。", ["别名：/cost、/stats。"], "", sources.claudeCommands),
           r("/usage-credits", "配置 usage credits", "Claude Code", "slash", "达到限制后继续工作的额度配置；以前叫 /extra-usage。", [], "", sources.claudeCommands),
-          r("/vim", "已移除 Vim 切换命令", "Claude Code", "slash", "v2.1.92 移除；改用 /config -> Editor mode。", ["已移除。"], "", sources.claudeCommands),
           r("/voice [hold|tap|off]", "切换语音听写", "Claude Code", "slash", "启用 hold、tap 或关闭语音输入。", ["需要 Claude.ai 账号。"], "", sources.claudeCommands),
           r("/web-setup", "连接 GitHub 到 web", "Claude Code", "slash", "用本地 gh CLI 凭据连接 Claude Code on the web。", [], "", sources.claudeCommands),
-          r("/pr-comments [PR]", "旧版 PR 评论查看", "Claude Code", "slash", "v2.1.91 移除；旧版本用于抓取和显示 GitHub PR 评论。", ["已移除。"], "", sources.claudeCommands),
-          r("/stickers", "订购贴纸", "Claude Code", "slash", "订购 Claude Code stickers。", [], "", sources.claudeCommands)
+          r("/stickers", "查看贴纸供应", "Claude Code", "slash", "查看 Claude Code 贴纸是否可领取。", ["不再是下单流程。"], "", sources.claudeCommands, CHG),
+          r("/vim", "已移除 Vim 切换命令", "Claude Code", "slash", "v2.1.92 移除；改用 /config -> Editor mode。", [], "", sources.claudeCommands, { limit: "已移除" }),
+          r("/pr-comments [PR]", "旧版 PR 评论查看", "Claude Code", "slash", "v2.1.91 移除；旧版本用于抓取和显示 GitHub PR 评论。", [], "", sources.claudeCommands, { limit: "已移除" })
         ]),
         s("Claude Code · CLI 快捷键", "gray", [
           r("Ctrl+C", "中断或清输入", "Claude Code CLI", "keyboard", "运行中按下会中断；无运行任务时先清输入，再按退出。", [], "", sources.claudeInteractive),
-          r("Ctrl+X Ctrl+K", "停止后台 subagents", "Claude Code CLI", "keyboard", "3 秒内按两次确认停止本会话后台 subagents。", [], "", sources.claudeInteractive),
-          r("Ctrl+D", "退出会话", "Claude Code CLI", "keyboard", "发送 EOF 并退出。", [], "", sources.claudeInteractive),
-          r("Ctrl+G / Ctrl+X Ctrl+E", "用默认编辑器编辑", "Claude Code CLI", "keyboard", "在默认文本编辑器里编辑 prompt 或自定义回复。", [], "", sources.claudeInteractive),
+          r("Ctrl+X Ctrl+K", "停止后台 subagents", "Claude Code CLI", "keyboard", "3 秒内按两次确认停止本会话后台 subagents，并关闭 artifact 自动回复。", ["后台 subagent 的权限提示打开时也可用。"], "", sources.claudeInteractive, CHG),
+          r("Ctrl+D", "退出会话", "Claude Code CLI", "keyboard", "第一次按出现确认提示，800ms 内再按一次退出。", ["输入框有文字时改为删除光标后的字符。"], "", sources.claudeInteractive, CHG),
+          r("Ctrl+G / Ctrl+X Ctrl+E", "用默认编辑器编辑", "Claude Code CLI", "keyboard", "在默认文本编辑器里编辑 prompt 或自定义回复。", ["/config 可开启附带上一条回复作为注释上下文。"], "", sources.claudeInteractive),
           r("Ctrl+L", "重绘屏幕", "Claude Code CLI", "keyboard", "修复终端显示错乱，保留输入和历史。", [], "", sources.claudeInteractive),
           r("Ctrl+O", "切换 transcript viewer", "Claude Code CLI", "keyboard", "显示详细工具使用和执行记录。", [], "", sources.claudeInteractive),
+          r("{ / }", "transcript 内跳转 prompt", "Claude Code CLI", "keyboard", "在 transcript viewer 中跳到上一个 / 下一个用户 prompt。", ["? 帮助，[ 输出到终端滚屏，v 用编辑器打开，q 退出。", "仅 fullscreen rendering。"], "", sources.claudeInteractive, NEW),
           r("Ctrl+R", "反向搜索历史", "Claude Code CLI", "keyboard", "交互式搜索之前的 prompt。", [], "", sources.claudeInteractive),
-          r("Alt+V", "从剪贴板粘贴图片", "Claude Code CLI", "keyboard", "Windows/WSL 推荐；插入 Image chip。", ["macOS iTerm2 可用 Cmd+V；部分环境 Ctrl+V。"], "Mac: Cmd+V / Ctrl+V", sources.claudeInteractive),
+          r("Ctrl+S", "暂存 / 恢复输入", "Claude Code CLI", "keyboard", "把当前输入暂存起来，再按一次恢复。", [], "", sources.claudeInteractive, NEW),
+          r("Alt+V", "从剪贴板粘贴图片", "Claude Code CLI", "keyboard", "Windows/WSL 推荐；插入 Image chip。", ["部分 macOS 终端用 Ctrl+V。"], "Cmd+V / Ctrl+V", sources.claudeInteractive),
           r("Ctrl+B", "后台化运行任务", "Claude Code CLI", "keyboard", "把 bash 命令或 agent 放到后台。", ["tmux 用户需按两次。"], "", sources.claudeInteractive),
           r("Ctrl+T", "切换任务列表", "Claude Code CLI", "keyboard", "显示或隐藏终端状态区里的任务列表。", [], "", sources.claudeInteractive),
+          r("Ctrl+Z", "挂起 Claude Code", "Claude Code CLI", "keyboard", "挂起进程，用 fg 恢复。", [], "", sources.claudeInteractive, { status: "new", limit: "仅 Unix" }),
           r("Esc", "中断 Claude", "Claude Code CLI", "keyboard", "停止当前回复或工具调用，保留已经完成的工作。", [], "", sources.claudeInteractive),
           r("Esc Esc", "清草稿或 rewind", "Claude Code CLI", "keyboard", "输入框有内容时清草稿；为空时打开 rewind 菜单。", [], "", sources.claudeInteractive),
-          r("Shift+Tab / Alt+M", "切换权限模式", "Claude Code CLI", "keyboard", "在 default、acceptEdits、plan、auto 等模式间循环。", [], "", sources.claudeInteractive),
-          r("Alt+P", "切换模型", "Claude Code CLI", "keyboard", "不清空当前 prompt 的情况下切换模型。", [], "Mac: Option+P", sources.claudeInteractive),
-          r("Alt+T", "切换 extended thinking", "Claude Code CLI", "keyboard", "开启或关闭 extended thinking。", [], "Mac: Option+T", sources.claudeInteractive),
-          r("Alt+O", "切换 fast mode", "Claude Code CLI", "keyboard", "开启或关闭 fast mode。", [], "Mac: Option+O", sources.claudeInteractive),
+          r("Shift+Tab / Alt+M", "切换权限模式", "Claude Code CLI", "keyboard", "在 Manual（default）、acceptEdits、plan，以及可用时的 bypassPermissions、auto 间循环。", ["Alt+M 仅用于 Windows 上未启用 VT 输入模式的情况。"], "", sources.claudeInteractive, CHG),
+          r("Alt+P", "切换模型", "Claude Code CLI", "keyboard", "不清空当前 prompt 的情况下切换模型。", [], "Option+P", sources.claudeInteractive),
+          r("Alt+T", "切换 extended thinking", "Claude Code CLI", "keyboard", "开启或关闭 extended thinking。", ["对 Opus 5.5、Sonnet 5.5、Haiku 5.5 和 Fable 模型无效（始终开启）。"], "Option+T", sources.claudeInteractive, CHG),
+          r("Alt+O", "切换 fast mode", "Claude Code CLI", "keyboard", "开启或关闭 fast mode。", [], "Option+O", sources.claudeInteractive),
+          r("Ctrl+Enter / Ctrl+X Ctrl+S", "立即发送排队消息", "Claude Code CLI", "keyboard", "立刻发送排队中的消息和草稿。", ["需要 v2.1.275+。"], "", sources.claudeInteractive, NEW),
+          r("Tab", "接受自动补全", "Claude Code CLI", "keyboard", "接受补全建议；在 Yes/No 权限回答上打开或关闭备注框。", [], "", sources.claudeInteractive, NEW),
+          r("Space", "按住 / 轻点语音听写", "Claude Code CLI", "keyboard", "启用 /voice 后按住或轻点空格听写。", ["可重新绑定。"], "", sources.claudeInteractive, NEW),
+          r("Shift+Enter / Ctrl+J", "多行输入", "Claude Code CLI", "keyboard", "插入换行；Ctrl+J 在任何终端可用。", ["也可用 \\ + Enter；macOS 可用 Option+Enter。"], "", sources.claudeInteractive),
           r("Ctrl+A / Ctrl+E", "行首 / 行尾", "Claude Code CLI", "keyboard", "移动到当前逻辑行开头或结尾。", [], "", sources.claudeInteractive),
-          r("Ctrl+K / Ctrl+U", "删除到行尾 / 行首", "Claude Code CLI", "keyboard", "删除文本并保存到可粘贴缓冲区。", ["macOS 终端常把 Cmd+Backspace 映射到 Ctrl+U。"], "Mac: Cmd+Backspace 可映射 Ctrl+U", sources.claudeInteractive),
-          r("Ctrl+W", "删除前一个词", "Claude Code CLI", "keyboard", "删除光标前单词。", ["Windows 中 Ctrl+Backspace 也可删除前一个词。"], "", sources.claudeInteractive),
+          r("Ctrl+K / Ctrl+U", "删除到行尾 / 行首", "Claude Code CLI", "keyboard", "删除文本并保存到可粘贴缓冲区。", ["macOS 终端常把 Cmd+Backspace 映射到 Ctrl+U。"], "", sources.claudeInteractive),
+          r("Ctrl+W", "删除到前一个空白", "Claude Code CLI", "keyboard", "一次删掉整段路径或 --flag=value。", ["只删前一个词：Windows 用 Ctrl+Backspace，macOS 用 Option+Delete。"], "", sources.claudeInteractive, CHG),
+          r("Alt+D", "删除到词尾", "Claude Code CLI", "keyboard", "删除光标到当前词结尾。", ["macOS 需要 Option as Meta。"], "Option+D", sources.claudeInteractive, NEW),
+          r("Ctrl+_ / Ctrl+Shift+-", "撤销输入编辑", "Claude Code CLI", "keyboard", "撤销上一次输入框编辑。", [], "", sources.claudeInteractive, NEW),
           r("Ctrl+Y / Alt+Y", "粘贴或循环删除历史", "Claude Code CLI", "keyboard", "粘贴 Ctrl+K/U/W 删除的文本；Alt+Y 循环历史。", [], "", sources.claudeInteractive),
-          r("Alt+B / Alt+F", "按词后退 / 前进", "Claude Code CLI", "keyboard", "按单词移动光标。", ["macOS 需要 Option as Meta。"], "Mac: Option+B / Option+F", sources.claudeInteractive),
-          r("Shift+Enter / Ctrl+J", "多行输入", "Claude Code CLI", "keyboard", "插入换行；Ctrl+J 在任何终端可用。", ["也可用 \\ + Enter。"], "Mac: Option+Enter 可用", sources.claudeInteractive)
+          r("Alt+B / Alt+F", "按词后退 / 前进", "Claude Code CLI", "keyboard", "按单词移动光标。", ["macOS 需要 Option as Meta。"], "Option+B / Option+F", sources.claudeInteractive)
         ]),
         s("Claude Desktop · Code Tab 快捷键", "teal", [
-          r("Ctrl+/", "显示快捷键", "Claude Desktop Code", "keyboard", "打开 Code tab 快捷键面板。", [], "Mac: Cmd+/", sources.claudeDesktop),
-          r("Ctrl+N", "新建 session", "Claude Desktop Code", "keyboard", "创建新的 Code session。", [], "Mac: Cmd+N", sources.claudeDesktop),
-          r("Ctrl+W", "关闭 session", "Claude Desktop Code", "keyboard", "关闭当前 Code session。", [], "Mac: Cmd+W", sources.claudeDesktop),
+          r("Ctrl+/", "显示快捷键", "Claude Desktop Code", "keyboard", "打开 Code tab 快捷键面板。", [], "Cmd+/", sources.claudeDesktop),
+          r("Ctrl+N", "新建 session", "Claude Desktop Code", "keyboard", "创建新的 Code session。", [], "Cmd+N", sources.claudeDesktop),
+          r("Ctrl+W", "关闭 session", "Claude Desktop Code", "keyboard", "关闭当前 Code session。", [], "Cmd+W", sources.claudeDesktop),
           r("Ctrl+Tab / Ctrl+Shift+Tab", "下一 / 上一 session", "Claude Desktop Code", "keyboard", "在 session 间切换，所有平台都用 Ctrl。", [], "", sources.claudeDesktop),
-          r("Ctrl+Shift+] / Ctrl+Shift+[", "下一 / 上一 session", "Claude Desktop Code", "keyboard", "另一组 session 切换快捷键。", [], "Mac: Cmd+Shift+] / Cmd+Shift+[", sources.claudeDesktop),
+          r("Ctrl+Shift+] / Ctrl+Shift+[", "下一 / 上一 session", "Claude Desktop Code", "keyboard", "另一组 session 切换快捷键。", [], "Cmd+Shift+] / Cmd+Shift+[", sources.claudeDesktop),
+          r("Ctrl+Alt+W", "移出分屏", "Claude Desktop Code", "keyboard", "把聚焦的 session 从分屏中移出。", [], "Cmd+Ctrl+W", sources.claudeDesktop, NEW),
+          r("Ctrl+Alt+1-9", "选择环境", "Claude Desktop Code", "keyboard", "在新建 session 页选择第 1–9 个环境。", [], "Cmd+Option+1-9", sources.claudeDesktop, NEW),
+          r("Ctrl+Alt+0", "新建环境", "Claude Desktop Code", "keyboard", "打开 New Environment 对话框。", [], "Cmd+Option+0", sources.claudeDesktop, NEW),
+          r("Tab / →", "接受建议 prompt", "Claude Desktop Code", "keyboard", "输入框为空时接受系统建议的 prompt。", [], "", sources.claudeDesktop, NEW),
           r("Esc", "停止 Claude 回复", "Claude Desktop Code", "keyboard", "停止当前回复。", [], "", sources.claudeDesktop),
-          r("Ctrl+Shift+D", "切换 diff pane", "Claude Desktop Code", "keyboard", "显示或隐藏差异面板。", [], "Mac: Cmd+Shift+D", sources.claudeDesktop),
-          r("Ctrl+Shift+P", "切换 preview pane", "Claude Desktop Code", "keyboard", "显示或隐藏预览面板。", [], "Mac: Cmd+Shift+P", sources.claudeDesktop),
-          r("Ctrl+Shift+S", "在 preview 选择元素", "Claude Desktop Code", "keyboard", "选择预览中的元素。", [], "Mac: Cmd+Shift+S", sources.claudeDesktop),
+          r("Ctrl+Shift+D", "切换 diff pane", "Claude Desktop Code", "keyboard", "显示或隐藏差异面板。", [], "Cmd+Shift+D", sources.claudeDesktop),
+          r("Ctrl+Shift+B", "切换 Browser 面板", "Claude Desktop Code", "keyboard", "显示或隐藏 Browser 面板。", ["以前叫 preview pane，快捷键是 Ctrl+Shift+P。"], "Cmd+Shift+B", sources.claudeDesktop, CHG),
+          r("Ctrl+Shift+S", "在 Browser 中选择元素", "Claude Desktop Code", "keyboard", "在 Browser 面板中选择页面元素。", ["preview 已更名为 Browser。"], "Cmd+Shift+S", sources.claudeDesktop, CHG),
           r("Ctrl+`", "切换终端面板", "Claude Desktop Code", "keyboard", "打开或隐藏集成终端；所有平台都用 Ctrl。", [], "", sources.claudeDesktop),
-          r("Ctrl+\\", "关闭当前 pane", "Claude Desktop Code", "keyboard", "关闭聚焦中的 pane。", [], "Mac: Cmd+\\", sources.claudeDesktop),
-          r("Ctrl+;", "打开 side chat", "Claude Desktop Code", "keyboard", "打开侧聊。", [], "Mac: Cmd+;", sources.claudeDesktop),
+          r("Ctrl+\\", "关闭当前 pane", "Claude Desktop Code", "keyboard", "关闭聚焦中的 pane。", [], "Cmd+\\", sources.claudeDesktop),
+          r("Ctrl+;", "打开 side chat", "Claude Desktop Code", "keyboard", "打开侧聊。", [], "Cmd+;", sources.claudeDesktop),
           r("Ctrl+O", "循环 view modes", "Claude Desktop Code", "keyboard", "在 Normal、Verbose、Summary 等视图间循环。", [], "", sources.claudeDesktop),
-          r("Ctrl+Shift+M", "打开权限模式菜单", "Claude Desktop Code", "keyboard", "快速打开 permission mode menu。", [], "Mac: Cmd+Shift+M", sources.claudeDesktop),
-          r("Ctrl+Shift+I", "打开模型菜单", "Claude Desktop Code", "keyboard", "选择模型。", [], "Mac: Cmd+Shift+I", sources.claudeDesktop),
-          r("Ctrl+Shift+E", "打开 effort 菜单", "Claude Desktop Code", "keyboard", "选择 effort。", [], "Mac: Cmd+Shift+E", sources.claudeDesktop),
+          r("Ctrl+Shift+M", "打开权限模式菜单", "Claude Desktop Code", "keyboard", "快速打开 permission mode menu。", [], "Cmd+Shift+M", sources.claudeDesktop),
+          r("Ctrl+Shift+I", "打开模型菜单", "Claude Desktop Code", "keyboard", "选择模型。", [], "Cmd+Shift+I", sources.claudeDesktop),
+          r("Ctrl+Shift+E", "打开 effort 菜单", "Claude Desktop Code", "keyboard", "选择 effort。", [], "Cmd+Shift+E", sources.claudeDesktop),
           r("1-9", "选择菜单项", "Claude Desktop Code", "keyboard", "在已打开菜单中选择第 1-9 项。", [], "", sources.claudeDesktop)
         ])
       ]
     };
 
     function s(title, color, rows) { return { title, color, rows }; }
-    function r(command, title, scope, type, desc, notes, mac, source) {
-      return { command, title, scope, type, desc, notes, mac, source };
+    // mac：macOS 写法（与 Windows 相同则留空）；opts.limit：限定说明；opts.status："new" | "changed"
+    function r(command, title, scope, type, desc, notes, mac, source, opts = {}) {
+      return { command, title, scope, type, desc, notes, mac, source, limit: opts.limit || "", status: opts.status || "" };
     }
 
-    let currentProduct = "codex";
-    let currentType = "all";
+    const defaultOs = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? "mac" : "win";
+    const state = { product: "codex", type: "all", q: "", os: defaultOs, onlyNew: false };
     const grid = document.getElementById("grid");
     const search = document.getElementById("search");
     const count = document.getElementById("count");
+    const onlyNewBtn = document.getElementById("only-new");
+    const themeBtn = document.getElementById("theme");
+
+    function readHash() {
+      const p = new URLSearchParams(location.hash.slice(1));
+      state.product = catalog[p.get("p")] ? p.get("p") : "codex";
+      state.type = ["slash", "keyboard", "link"].includes(p.get("t")) ? p.get("t") : "all";
+      state.os = ["win", "mac"].includes(p.get("os")) ? p.get("os") : defaultOs;
+      state.q = p.get("q") || "";
+      state.onlyNew = p.get("new") === "1";
+    }
+
+    function writeHash() {
+      const p = new URLSearchParams();
+      p.set("p", state.product);
+      if (state.type !== "all") p.set("t", state.type);
+      if (state.q) p.set("q", state.q);
+      p.set("os", state.os);
+      if (state.onlyNew) p.set("new", "1");
+      history.replaceState(null, "", "#" + p.toString());
+    }
+
+    function syncControls() {
+      document.querySelectorAll("[data-product]").forEach(b => b.classList.toggle("active", b.dataset.product === state.product));
+      document.querySelectorAll("[data-type]").forEach(b => b.classList.toggle("active", b.dataset.type === state.type));
+      document.querySelectorAll("[data-os]").forEach(b => b.classList.toggle("active", b.dataset.os === state.os));
+      onlyNewBtn.setAttribute("aria-pressed", String(state.onlyNew));
+      if (search.value !== state.q) search.value = state.q;
+      themeBtn.textContent = document.documentElement.dataset.theme === "dark" ? "浅色" : "深色";
+    }
+
+    function matches(row, q) {
+      if (state.type !== "all" && row.type !== state.type) return false;
+      if (state.onlyNew && !row.status) return false;
+      if (!q) return true;
+      return [row.command, row.title, row.scope, row.desc, row.mac, row.limit, statusLabel(row.status), ...row.notes]
+        .join(" ").toLowerCase().includes(q);
+    }
 
     function render() {
-      const q = search.value.trim().toLowerCase();
+      const q = state.q.trim().toLowerCase();
       grid.innerHTML = "";
       let visible = 0;
       let total = 0;
+      let updated = 0;
 
-      catalog[currentProduct].forEach(section => {
-        const rows = section.rows.filter(row => {
-          total += currentType === "all" || row.type === currentType ? 1 : 0;
-          if (currentType !== "all" && row.type !== currentType) return false;
-          return [row.command, row.title, row.scope, row.type, row.desc, row.mac, ...row.notes]
-            .join(" ")
-            .toLowerCase()
-            .includes(q);
-        });
+      catalog[state.product].forEach(section => {
+        section.rows.forEach(row => { if (row.status) updated++; });
+        total += section.rows.filter(row => state.type === "all" || row.type === state.type).length;
+        const rows = section.rows.filter(row => matches(row, q));
         if (!rows.length) return;
         visible += rows.length;
 
         const block = document.createElement("article");
         block.className = "block";
         block.dataset.color = section.color;
-        block.innerHTML = `<h2>${section.title}<span>${rows.length}</span></h2><div class="rows"></div>`;
+        block.innerHTML = `<h2>${escapeHtml(section.title)}<span>${rows.length}</span></h2><div class="rows"></div>`;
         const rowsEl = block.querySelector(".rows");
-
-        rows.forEach(row => {
-          const el = document.createElement("div");
-          el.className = "cmd-row";
-          el.innerHTML = `
-            <div><code>${escapeHtml(displayCommand(row))}</code></div>
-            <div>
-              <div class="cmd-title">${escapeHtml(row.title)}</div>
-              <div class="meta">
-                <span class="badge win">${escapeHtml(row.scope)}</span>
-                <span class="badge type">${typeLabel(row.type)}</span>
-                ${row.mac ? `<span class="badge ${row.mac.includes("仅") || row.mac.includes("已移除") ? "only" : "mac"}">${escapeHtml(row.mac)}</span>` : ""}
-              </div>
-            </div>
-          `;
-          rowsEl.appendChild(el);
-        });
-
+        rows.forEach(row => rowsEl.append(...renderRow(row)));
         grid.appendChild(block);
       });
 
+      onlyNewBtn.textContent = `只看本次更新 (${updated})`;
       count.textContent = `${visible} / ${total} 条`;
       if (!visible) {
-        grid.innerHTML = `<div class="empty">没有匹配结果。换个关键词试试，比如 model、review、权限、线程、Ctrl、Cmd。</div>`;
+        grid.innerHTML = `<div class="empty">没有匹配结果。换个关键词试试，比如 model、review、权限、线程、Ctrl。</div>`;
       }
+    }
+
+    function renderRow(row) {
+      const el = document.createElement("div");
+      el.className = "cmd-row";
+      el.tabIndex = 0;
+      el.setAttribute("role", "button");
+      el.setAttribute("aria-expanded", "false");
+      el.innerHTML = `
+        <div>${commandHtml(row)}</div>
+        <div>
+          <div class="cmd-title">${escapeHtml(row.title)}</div>
+          ${row.status || row.limit ? `<div class="meta">
+            ${row.status ? `<span class="badge ${row.status}">${statusLabel(row.status)}</span>` : ""}
+            ${row.limit ? `<span class="badge only">${escapeHtml(row.limit)}</span>` : ""}
+          </div>` : ""}
+        </div>
+        <button class="copy" type="button" aria-label="复制 ${escapeHtml(copyText(row))}">复制</button>
+      `;
+
+      const detail = document.createElement("div");
+      detail.className = "detail";
+      const other = state.os === "mac" ? row.command : row.mac;
+      detail.innerHTML = `
+        <p>${escapeHtml(row.desc)}</p>
+        ${row.notes.length ? `<ul>${row.notes.map(n => `<li>${escapeHtml(n)}</li>`).join("")}</ul>` : ""}
+        ${row.type === "slash" && row.command !== displayCommand(row) ? `<p class="dim">完整写法：<code>${escapeHtml(row.command)}</code></p>` : ""}
+        ${row.type === "keyboard" && row.mac ? `<p class="dim">${state.os === "mac" ? "Windows" : "macOS"}：${keysHtml(other)}</p>` : ""}
+        <p class="dim">适用：${escapeHtml(row.scope)} · <a href="${row.source}" target="_blank" rel="noopener">${sourceName(row.source)}</a></p>
+      `;
+
+      const toggle = () => {
+        const open = el.classList.toggle("open");
+        el.setAttribute("aria-expanded", String(open));
+      };
+      el.addEventListener("click", event => {
+        if (event.target.closest(".copy")) return;
+        toggle();
+      });
+      el.addEventListener("keydown", event => {
+        if (event.target !== el) return;
+        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); toggle(); }
+      });
+      el.querySelector(".copy").addEventListener("click", event => copy(event.currentTarget, copyText(row)));
+      return [el, detail];
+    }
+
+    function commandHtml(row) {
+      if (row.type === "keyboard") return keysHtml(state.os === "mac" && row.mac ? row.mac : row.command);
+      return `<code>${escapeHtml(displayCommand(row))}</code>`;
+    }
+
+    // "Ctrl+Shift+[ / Ctrl+K" → 键帽；空格分隔表示连按（Ctrl+X Ctrl+K）
+    function keysHtml(text) {
+      return `<span class="keys">${text.split(" / ").map(alt =>
+        alt.trim().split(/\s+/).map(step =>
+          step.split(/\+(?!$)/).map(k => `<kbd>${escapeHtml(k)}</kbd>`).join(`<span class="sep">+</span>`)
+        ).join(" ")
+      ).join(`<span class="or">/</span>`)}</span>`;
     }
 
     function displayCommand(row) {
@@ -683,13 +940,44 @@
         .join(", ");
     }
 
-    function typeLabel(type) {
-      return type === "slash" ? "斜杠" : type === "keyboard" ? "快捷键" : "链接";
+    function copyText(row) {
+      if (row.type === "slash") return displayCommand(row).split(",")[0].trim();
+      if (row.type === "keyboard") return state.os === "mac" && row.mac ? row.mac : row.command;
+      return row.command;
+    }
+
+    function copy(button, text) {
+      const done = () => {
+        button.textContent = "已复制";
+        button.classList.add("done");
+        setTimeout(() => { button.textContent = "复制"; button.classList.remove("done"); }, 1200);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text) && done());
+      } else if (fallbackCopy(text)) {
+        done();
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      ta.remove();
+      return ok;
+    }
+
+    function statusLabel(status) {
+      return status === "new" ? "新增" : status === "changed" ? "变更" : "";
     }
 
     function sourceName(url) {
-      if (url.includes("codex/cli")) return "Codex CLI 官方文档";
-      if (url.includes("codex/app")) return "Codex App 官方文档";
+      if (url.includes("developer-commands")) return "Codex CLI 官方文档";
+      if (url.includes("reference/commands")) return "Codex App 官方文档";
       if (url.includes("interactive-mode")) return "Claude Code 交互模式文档";
       if (url.includes("desktop")) return "Claude Desktop Code 文档";
       return "Claude Code 命令文档";
@@ -705,35 +993,38 @@
       }[ch]));
     }
 
-    document.querySelectorAll(".tab").forEach(button => {
-      button.addEventListener("click", () => {
-        currentProduct = button.dataset.product;
-        document.querySelectorAll(".tab").forEach(tab => tab.classList.toggle("active", tab === button));
-        render();
-      });
-    });
-
-    document.querySelectorAll(".type-tab").forEach(button => {
-      button.addEventListener("click", () => {
-        currentType = button.dataset.type;
-        document.querySelectorAll(".type-tab").forEach(tab => tab.classList.toggle("active", tab === button));
-        render();
-      });
-    });
-
-    search.addEventListener("input", render);
-    document.getElementById("reset").addEventListener("click", () => {
-      search.value = "";
-      search.focus();
+    function update(changes) {
+      Object.assign(state, changes);
+      writeHash();
+      syncControls();
       render();
+    }
+
+    document.querySelectorAll("[data-product]").forEach(b => b.addEventListener("click", () => update({ product: b.dataset.product })));
+    document.querySelectorAll("[data-type]").forEach(b => b.addEventListener("click", () => update({ type: b.dataset.type })));
+    document.querySelectorAll("[data-os]").forEach(b => b.addEventListener("click", () => update({ os: b.dataset.os })));
+    onlyNewBtn.addEventListener("click", () => update({ onlyNew: !state.onlyNew }));
+    search.addEventListener("input", () => update({ q: search.value }));
+    themeBtn.addEventListener("click", () => {
+      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem("theme", next); } catch (e) {}
+      syncControls();
     });
     document.addEventListener("keydown", event => {
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+      const typing = /INPUT|TEXTAREA/.test(document.activeElement.tagName);
+      if ((event.key === "/" && !typing) || ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k")) {
         event.preventDefault();
         search.focus();
+        search.select();
+      } else if (event.key === "Escape" && document.activeElement === search) {
+        update({ q: "" });
       }
     });
+    window.addEventListener("hashchange", () => { readHash(); syncControls(); render(); });
 
+    readHash();
+    syncControls();
     render();
   </script>
 </body>
