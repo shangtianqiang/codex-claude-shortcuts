@@ -6,6 +6,28 @@
 
 https://shangtianqiang.github.io/codex-claude-shortcuts/
 
+## 截图
+
+**Codex 全部命令（浅色）**：分区色块 + 高密度排版，点击一行展开说明、注意事项和官方来源。
+
+![Codex 全部命令，浅色主题，展开了 /agents 的详情](docs/screenshots/codex-light.png)
+
+**Claude 全部命令（深色）**：默认跟随系统深浅色，也可手动切换。
+
+![Claude 全部命令，深色主题，展开了 /btw 的详情](docs/screenshots/claude-dark.png)
+
+**快捷键 + macOS 视图**：切到 macOS 后键帽直接显示 Cmd / Option 写法，展开后对照 Windows 写法。
+
+![Claude 键盘快捷键，macOS 视图](docs/screenshots/keyboard-mac.png)
+
+**只看本次更新**：一键筛出相对上一版新增和变更的条目。
+
+![只看本次更新筛选](docs/screenshots/only-updated.png)
+
+**手机竖屏**：单列排版，复制按钮常驻。
+
+<img src="docs/screenshots/mobile.png" alt="手机竖屏视图" width="320">
+
 ## 功能
 
 - Codex / Claude 产品切换
